@@ -1,0 +1,8 @@
+uiautomator2==3.10.2
+pytest==9.2.0
+pytest-html==4.2.0
+pytest-metadata==3.1.1
+pytest-rerunfailures==16.7
+PyYAML==6.0.4
+requests>=2.31
+websocket-client>=1.9

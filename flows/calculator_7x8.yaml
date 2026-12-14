@@ -1,0 +1,29 @@
+name: "Kalkulator 7 x 8"
+continue_on_error: false
+steps:
+  - action: open_app
+    package: com.miui.calculator
+    activity: .cal.CalculatorActivity
+    name: "Buka kalkulator"
+  - action: tap_text
+    text: "7"
+    name: "Tekan 7"
+  - action: tap_desc
+    desc: perkalian
+    name: "Tekan kali"
+  - action: tap_text
+    text: "8"
+    name: "Tekan 8"
+  - action: tap_desc
+    desc: sama dengan
+    name: "Tekan sama dengan"
+  - action: wait
+    seconds: 1
+  - action: assert_id
+    resource_id: com.miui.calculator:id/result
+    contains: "56"
+    name: "Verifikasi hasil = 56"
+  - action: screenshot
+    name: flow_calculator_result
+  - action: home
+    name: "Kembali ke home"

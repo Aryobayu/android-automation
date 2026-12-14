@@ -1,0 +1,28 @@
+name: "Setelan: cek baterai"
+continue_on_error: false
+steps:
+  - action: open_app
+    package: com.android.settings
+    activity: .Settings
+    name: "Buka Setelan"
+  - action: wait_text
+    text: Setelan
+    timeout: 8
+    name: "Tunggu halaman Setelan"
+  - action: screenshot
+    name: flow_settings_home
+  - action: tap_text
+    text: Baterai
+    name: "Tap Baterai"
+  - action: wait
+    seconds: 1
+  - action: assert_text
+    text: Baterai
+    contains: true
+    name: "Verifikasi halaman baterai"
+  - action: screenshot
+    name: flow_battery
+  - action: press
+    key: back
+  - action: home
+    name: "Kembali ke home"

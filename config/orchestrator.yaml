@@ -1,0 +1,34 @@
+orchestrator:
+  host: "0.0.0.0"
+  port: 8765
+  state_dir: "/tmp/ai-agent-orchestrator"
+  max_history: 1000
+
+security:
+  allowed_commands: []  # Empty = use defaults
+  blocked_commands: []
+  rate_limits:
+    default: 60
+    screencap: 10
+    screenrecord: 2
+    input_tap: 30
+    input_swipe: 30
+    navigate: 20
+    screenshot: 10
+  require_confirmation:
+    - "pm_uninstall"
+    - "settings_put"
+    - "cmd"
+    - "screenrecord"
+
+scheduler:
+  thermal_check_interval: 5
+  battery_check_interval: 30
+  fps_check_interval: 2
+  cooldown_period: 60
+
+dashboard:
+  enabled: true
+  host: "0.0.0.0"
+  port: 8080
+  update_interval: 1  # seconds

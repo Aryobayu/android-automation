@@ -1,0 +1,137 @@
+agent:
+  name: Deeps Phone Agent
+  version: 0.4.0
+  max_steps: 30
+  max_seconds: 600
+  db_path: runs/agent.db
+  log_dir: logs
+  artifact_retention_runs: 100
+device:
+  serial: 192.168.1.3:41711
+  timeout: 20
+  auto_discover: true
+  reconnect_attempts: 3
+  min_battery: 10
+  min_storage_gb: 1
+paths:
+  screenshots: screenshots
+  reports: reports
+  runs: runs
+  artifacts: artifacts
+  flows: flows
+  workflows: workflows
+safety:
+  blocked_packages:
+  - id.co.bankbkemobile.digitalbank
+  - id.dana
+  - com.google.android.apps.authenticator2
+  blocked_text_patterns:
+  - transfer
+  - otp
+  - kode verifikasi
+  - password
+  - pin
+  blocked_domains:
+  - dana.id
+  - ovo.id
+  - gopay.co.id
+  - shopeepay.co.id
+  - linkaja.id
+  - bca.co.id
+  - bankmandiri.co.id
+  - bri.co.id
+  - bni.co.id
+  - cimbniaga.co.id
+  - jenius.com
+  - paypal.com
+  - accounts.google.com
+  - binance.com
+  - coinbase.com
+  - tokocrypto.com
+  - pintu.co.id
+  blocked_shell_patterns:
+  - rm -rf /
+  - mkfs
+  - dd if=
+  - reboot
+  - shutdown
+  - pm uninstall
+  - pm clear
+  - su -c
+  - chmod -R 777 /
+  confirm_actions:
+  - install
+  - uninstall
+  - clear_data
+browser:
+  cdp_port: 9222
+  timeout: 30
+  package: com.android.chrome
+  settle_seconds: 0.8
+  max_text_chars: 12000
+files:
+  work_dir: /sdcard/agent/files
+termux:
+  work_dir: /sdcard/agent/termux
+  timeout: 90
+  fresh: true
+opportunities:
+  sources:
+  - freelancer
+  - upwork
+  queries:
+  - android qa
+  - android app testing
+  - mobile app test
+  - apk testing
+  freelancer_limit: 20
+  upwork_limit: 12
+planner:
+  mode: llm
+  llm:
+    base_url: https://integrate.api.nvidia.com/v1
+    model: nvidia/nemotron-3-ultra-550b-a55b
+    api_key_env: OPENAI_API_KEY
+    timeout: 60
+    max_tokens: 2000
+    temperature: 0.0
+income:
+  leads:
+    keywords:
+    - qa
+    - tester
+    - testing
+    - test automation
+    - android
+    - mobile
+    - appium
+    - espresso
+    - detox
+    - flutter
+    - react native
+    - manual testing
+    - app testing
+    - regression
+    - smoke test
+    - bug
+    max_per_source: 25
+    portfolio_url: ''
+    sources:
+    - remoteok
+    - remotive
+    - weworkremotely
+jobs:
+- name: health_check
+  skill: system.health
+  every_minutes: 360
+  enabled: true
+  args:
+    screenshot: false
+- name: screenshot_archive
+  skill: system.screenshot
+  every_minutes: 720
+  enabled: false
+- name: lead_scan
+  skill: income.scan
+  every_minutes: 1440
+  enabled: false

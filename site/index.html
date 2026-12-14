@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deeps Phone Agent — Real Device QA</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0b1120; color: #e2e8f0;
+         font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  header { padding: 56px 24px 40px; text-align: center;
+           background: radial-gradient(ellipse at top, #1e293b, #0b1120 70%); }
+  h1 { margin: 0 0 12px; font-size: clamp(28px, 5vw, 46px); }
+  .lead { color: #94a3b8; max-width: 680px; margin: 0 auto; line-height: 1.6; }
+  .badges { margin-top: 18px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .badge { background: #1e293b; border: 1px solid #334155; color: #cbd5e1;
+           padding: 5px 12px; border-radius: 999px; font-size: 12px; }
+  main { max-width: 1080px; margin: 0 auto; padding: 32px 20px 70px; }
+  section { margin: 34px 0; }
+  h2 { font-size: 20px; margin: 0 0 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card { background: #0f172a; border: 1px solid #1e293b; border-radius: 14px; padding: 18px; }
+  .card h3 { margin: 0 0 8px; font-size: 16px; }
+  .card p { color: #94a3b8; font-size: 14px; line-height: 1.5; margin: 0 0 14px; }
+  .card a { color: #60a5fa; text-decoration: none; font-weight: 600; font-size: 14px; }
+  video { width: 100%; max-width: 420px; border-radius: 14px; border: 1px solid #334155;
+          display: block; margin: 0 auto; }
+  .stats { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  .stat { background: #0f172a; border: 1px solid #1e293b; border-radius: 12px;
+          padding: 14px 18px; text-align: center; min-width: 130px; }
+  .stat b { display: block; font-size: 22px; color: #60a5fa; }
+  .stat span { color: #94a3b8; font-size: 12px; }
+  footer { color: #64748b; text-align: center; font-size: 13px; padding: 30px 20px; }
+  code { background: #1e293b; padding: 2px 6px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Real-Device Android QA</h1>
+  <p class="lead">Saya menjalankan aplikasi Android Anda di HP asli, menekan
+  tombolnya, menggulir layarnya, dan melaporkan apa yang terjadi — dengan
+  screenshot, video, dan log crash. Dikerjakan agent, direview manusia.</p>
+  <div class="badges">
+    <span class="badge">Android 13 · Xiaomi</span>
+    <span class="badge">720 × 1650</span>
+    <span class="badge">Non-root</span>
+    <span class="badge">Wireless ADB</span>
+  </div>
+</header>
+<main>
+  <section class="stats">
+    <div class="stat"><b>5/5</b><span>live device tests lulus</span></div>
+    <div class="stat"><b>18</b><span>skill automation</span></div>
+    <div class="stat"><b>22s</b><span>video demo 1 take</span></div>
+    <div class="stat"><b>0</b><span>crash pada sample</span></div>
+  </section>
+
+  <section>
+    <h2>Video demo</h2>
+    <video controls src="../services/qa_smoke/sample/showcase.mp4"></video>
+  </section>
+
+  <section>
+    <h2>Contoh report</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Mihon — smoke test</h3>
+        <p>Launch, render UI, swipe, crash scan. Verdict PASS.</p>
+        <a href="../services/qa_smoke/sample/mihon_smoke/report.html">Buka report →</a>
+      </div>
+      <div class="card">
+        <h3>F-Droid — smoke test</h3>
+        <p>Launch, render UI, swipe, crash scan. Verdict PASS.</p>
+        <a href="../services/qa_smoke/sample/fdroid_smoke/report.html">Buka report →</a>
+      </div>
+      <div class="card">
+        <h3>Calculator — UI automation</h3>
+        <p>Agent menekan 7 × 8 dan memverifikasi hasil = 56.</p>
+        <a href="../runs/20261213_085737_demo_calculator/report.html">Buka report →</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Paket</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Smoke — $10</h3>
+        <p>1 app, 1 device, launch + render + swipe + crash scan, report HTML.</p>
+        <a href="../services/qa_smoke/OFFER.md">Detail →</a>
+      </div>
+      <div class="card">
+        <h3>Standard — $25</h3>
+        <p>Smoke + 3 flow kustom (login, navigasi, form) + video.</p>
+        <a href="../services/qa_smoke/OFFER.md">Detail →</a>
+      </div>
+      <div class="card">
+        <h3>Regression — $45</h3>
+        <p>Standard + rerun setelah fix + perbandingan hasil.</p>
+        <a href="../services/qa_smoke/OFFER.md">Detail →</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Cara mulai</h2>
+    <p class="lead" style="text-align:left;max-width:none">
+      Kirim APK atau link Play Store + akun test. Saya jalankan
+      <code>qa.smoke</code>, review hasil, dan kirim report + video.
+      Tidak menerima aplikasi banking/e-wallet atau data kredensial.
+    </p>
+  </section>
+</main>
+<footer>Deeps Phone Agent · dibuat dengan uiautomator2 + ADB · 2026</footer>
+</body>
+</html>

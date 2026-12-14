@@ -1,0 +1,20 @@
+name: device_nightly
+description: "Pemeriksaan harian device: kesehatan, screenshot, dan ringkasan notifikasi."
+max_seconds: 120
+checkpoint: false
+steps:
+  - id: health
+    name: "Kesehatan device"
+    skill: system.health
+    args:
+      screenshot: true
+    retry: 2
+
+  - id: notifications
+    name: "Ringkasan notifikasi"
+    skill: system.notifications
+    on_failure: continue
+
+  - id: home
+    name: "Kembali ke home"
+    action: home

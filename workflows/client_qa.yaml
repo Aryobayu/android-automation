@@ -1,0 +1,71 @@
+name: client_qa
+description: "Smoke test end-to-end untuk app client: launch, stabilkan UI, screenshot, swipe, cek crash/ANR."
+max_seconds: 240
+checkpoint: true
+vars:
+  package: app.mihon
+  activity: ""
+steps:
+  - id: health
+    name: "Cek kesehatan device"
+    skill: system.health
+    args:
+      screenshot: false
+    retry: 2
+
+  - id: open
+    name: "Buka {{ package }}"
+    action: open_app
+    package: "{{ package }}"
+    activity: "{{ activity }}"
+    retry:
+      attempts: 2
+      delay: 2
+
+  - id: dismiss
+    name: "Tutup dialog sistem"
+    action: dismiss_dialogs
+    max: 3
+
+  - id: settle
+    name: "Tunggu UI stabil"
+    action: wait_stable
+    timeout: 12
+    on_failure: continue
+
+  - id: foreground
+    name: "Verifikasi app foreground"
+    action: assert_current_app
+    package: "{{ package }}"
+
+  - id: shot_home
+    name: "Screenshot layar awal"
+    action: screenshot
+    name: 01_home
+
+  - id: swipe
+    name: "Swipe konten"
+    action: swipe
+    direction: up
+    scale: 0.6
+
+  - id: after_swipe
+    name: "Tunggu setelah swipe"
+    action: wait
+    seconds: 1
+
+  - id: shot_scrolled
+    name: "Screenshot setelah swipe"
+    action: screenshot
+    name: 02_scrolled
+
+  - id: crash
+    name: "Scan crash / ANR"
+    skill: qa.logcat
+    args:
+      package: "{{ package }}"
+
+  - id: final
+    name: "Screenshot akhir"
+    action: screenshot
+    name: 03_final

@@ -1,0 +1,48 @@
+name: navigate_settings
+description: "Navigasi mandiri: cari menu di Setelan dengan scroll, verifikasi layar, lalu ambil bukti."
+max_seconds: 120
+checkpoint: true
+vars:
+  target: "Tentang ponsel"
+steps:
+  - id: open
+    name: "Buka Setelan"
+    action: open_app
+    package: com.android.settings
+    activity: .Settings
+    retry: 2
+
+  - id: dismiss
+    name: "Tutup dialog"
+    action: dismiss_dialogs
+
+  - id: settle
+    name: "Tunggu UI stabil"
+    action: wait_stable
+    timeout: 10
+    on_failure: continue
+
+  - id: find
+    name: "Cari dan tap '{{ target }}'"
+    action: tap_find
+    text: "{{ target }}"
+    scroll: true
+    max_scrolls: 6
+    retry:
+      attempts: 2
+      delay: 1
+
+  - id: wait
+    name: "Tunggu halaman baru"
+    action: wait
+    seconds: 1.5
+
+  - id: verify
+    name: "Verifikasi masih di Setelan"
+    action: assert_current_app
+    package: com.android.settings
+
+  - id: shot
+    name: "Screenshot hasil navigasi"
+    action: screenshot
+    name: navigated

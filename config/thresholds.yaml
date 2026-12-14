@@ -1,0 +1,31 @@
+thermal:
+  warning_c: 42
+  throttle_c: 48
+  critical_c: 55
+  recovery_c: 38
+
+fps:
+  target: 60
+  jank_threshold_ms: 16.67
+  severe_jank_ms: 33.33
+  min_acceptable: 30
+
+battery:
+  low_percent: 20
+  critical_percent: 10
+  charge_rate_min_ma: 500
+  temp_max_c: 40
+
+memory:
+  pss_warning_mb: 2048
+  pss_critical_mb: 3072
+  available_min_mb: 512
+  zram_usage_max_pct: 80
+
+cpu:
+  sustained_load_max_pct: 80
+  freq_throttle_pct: 50
+
+network:
+  latency_warning_ms: 200
+  throughput_min_mbps: 5

@@ -1,0 +1,11 @@
+websockets==12.0
+pydantic==2.5
+pyyaml==6.0
+httpx==0.26
+playwright==1.40
+lxml==4.9
+cssselect==1.2
+readability-lxml==0.8
+beautifulsoup4==4.12
+aiofiles==23.2
+psutil==5.9
