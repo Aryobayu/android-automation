@@ -1,0 +1,106 @@
+name: Mobile QA Test
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  unit-tests:
+    name: Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      
+      - name: Run unit tests
+        run: python -m pytest tests/ -v
+      
+      - name: Upload test report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unit-test-report
+          path: reports/
+          retention-days: 7
+
+  qa-mihon-test:
+    name: QA Mihon Smoke Test (Requires Device)
+    runs-on: ubuntu-latest
+    if: ${{ secrets.ADB_DEVICE_SERIAL != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      
+      - name: Connect to device
+        run: |
+          echo "${{ secrets.ADB_DEVICE_SERIAL }}" > device_serial.txt
+          adb connect $(cat device_serial.txt)
+          adb devices
+      
+      - name: Run qa.mihon smoke test
+        run: |
+          python agent.py run qa.mihon --arg package=app.mihon
+        timeout-minutes: 10
+      
+      - name: Upload professional report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-mihon-report-${{ github.sha }}
+          path: runs/*/report_professional.html
+          retention-days: 30
+
+  qa-profile-test:
+    name: QA Profile Test (Requires Device)
+    runs-on: ubuntu-latest
+    if: ${{ secrets.ADB_DEVICE_SERIAL != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      
+      - name: Connect to device
+        run: |
+          adb connect ${{ secrets.ADB_DEVICE_SERIAL }}
+          adb devices
+      
+      - name: Run qa.profile (Mihon)
+        run: |
+          python agent.py run qa.profile --arg profile=profiles/app_mihon.yaml --arg package=app.mihon
+        timeout-minutes: 15
+      
+      - name: Upload professional report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-profile-report-${{ github.sha }}
+          path: runs/*/report_professional.html
+          retention-days: 30
