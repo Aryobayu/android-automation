@@ -94,3 +94,20 @@ dist/
 # Editor backup files
 *.bak
 *.orig
+
+# Project specific
+.env.toku
+artifacts/
+runs/
+node_modules/
+remotion-at-my-worst/node_modules/
+check_agent.js
+delete_service.js
+list_services.js
+register_services.js
+register_services_direct.js
+register_toku_agent.sh
+start_obsidian_proper.sh
+start_obsidian_server.py
+update_categories.js
+webhook_server.py
