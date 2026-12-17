@@ -1,0 +1,131 @@
+name: "Wikipedia Smoke Test"
+package: "org.wikipedia"
+description: "Generic smoke test for Wikipedia app: launch, search, open article, navigate"
+version: "1.0"
+
+# Global settings
+continue_on_error: true
+retry_limit: 3
+default_wait: 2.0
+
+# Test steps - each step uses semantic targets (no hardcoded coordinates)
+steps:
+  - id: "launch"
+    name: "Launch Wikipedia App"
+    action: "open_app"
+    selector:
+      package: "org.wikipedia"
+    wait_after: 3.0
+    screenshot: true
+    verify:
+      action: "assert_current_app"
+      package: "org.wikipedia"
+
+  - id: "dismiss_onboarding"
+    name: "Dismiss Onboarding Dialogs"
+    action: "dismiss_dialogs"
+    selector:
+      labels: ["Lewati", "Skip", "Mulai", "Get started", "OK", "Oke", "Mengerti", "Got it"]
+      max: 3
+    wait_after: 1.0
+    screenshot: true
+
+  - id: "verify_home"
+    name: "Verify Home Screen Loaded"
+    action: "assert_text"
+    selector:
+      text: "Wikipedia"
+    verify:
+      contains: true
+    wait_after: 1.0
+    screenshot: true
+
+  - id: "tap_search"
+    name: "Tap Search Button"
+    action: "tap_find"
+    target: "Search"
+    selector:
+      contains: "Search"
+      resource_id: "search_container"
+    wait_after: 2.0
+    screenshot: true
+
+  - id: "type_search_query"
+    name: "Type Search Query 'Python'"
+    action: "type_text"
+    selector:
+      text: "Python"
+      resource_id: "search_src_text"
+    wait_after: 2.0
+    screenshot: true
+
+  - id: "select_first_result"
+    name: "Select First Search Result"
+    action: "tap_find"
+    target: "Python"
+    selector:
+      contains: "Python"
+    wait_after: 3.0
+    screenshot: true
+
+  - id: "verify_article"
+    name: "Verify Article Opened"
+    action: "assert_text"
+    selector:
+      text: "Python"
+    verify:
+      contains: true
+    wait_after: 1.0
+    screenshot: true
+
+  - id: "scroll_article"
+    name: "Scroll Article Content"
+    action: "swipe"
+    selector:
+      direction: "up"
+      scale: 0.6
+    wait_after: 1.0
+    screenshot: true
+
+  - id: "scroll_back"
+    name: "Scroll Back Up"
+    action: "swipe"
+    selector:
+      direction: "down"
+      scale: 0.6
+    wait_after: 1.0
+    screenshot: true
+
+  - id: "back_to_search"
+    name: "Navigate Back to Search"
+    action: "press"
+    selector:
+      key: "back"
+    wait_after: 1.0
+    screenshot: true
+
+  - id: "back_to_home"
+    name: "Navigate Back to Home"
+    action: "press"
+    selector:
+      key: "back"
+    wait_after: 1.0
+    screenshot: true
+
+  - id: "final_verify"
+    name: "Final Home Screen Verification"
+    action: "assert_text"
+    selector:
+      text: "Wikipedia"
+    verify:
+      contains: true
+    wait_after: 1.0
+    screenshot: true
+
+  - id: "crash_check"
+    name: "Crash/ANR Logcat Check"
+    action: "log"
+    selector:
+      message: "Checking logcat for crashes/ANRs..."
+    wait_after: 0.5
+    screenshot: true

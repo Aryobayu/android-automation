@@ -83,7 +83,7 @@ class Orchestrator:
         try:
             async for message in ws:
                 try:
-                    envelope = Envelope.parse_raw(message)
+                    envelope = Envelope.from_json(message)
                     await self._route_message(agent_id, envelope, ws)
                 except Exception as e:
                     print(f"Message parse error: {e}")
@@ -112,7 +112,9 @@ class Orchestrator:
             MessageType.ALERT: self._handle_alert,
             MessageType.RESULT: self._handle_result,
             MessageType.RESEARCH_RESULT: self._handle_research_result,
+            MessageType.TUNE_REQUEST: self._handle_tune_request,
             MessageType.TUNE_APPLIED: self._handle_tune_applied,
+            MessageType.QUERY: self._handle_query,
         }
 
         handler = handlers.get(envelope.msg_type)
@@ -155,7 +157,7 @@ class Orchestrator:
                     MessageType.TUNE_REQUEST,
                     "orchestrator",
                     agent_id,
-                    action.dict() if hasattr(action, 'dict') else action
+                    action.to_dict() if hasattr(action, 'to_dict') else action
                 ))
         except Exception as e:
             print(f"Metrics handling error: {e}")
@@ -173,13 +175,36 @@ class Orchestrator:
         print(f"Research result from {agent_id}: {envelope.payload.get('summary', '')[:100]}")
         self.state.record_research(agent_id, envelope.payload)
 
+    async def _handle_query(self, agent_id: str, envelope: Envelope, ws):
+        print(f"Query from {agent_id}: {envelope.payload.get('query', '')[:100]}")
+        self.state.record_research(agent_id, envelope.payload)
+        # Kirim acknowledgment balik
+        await self._send(ws, create_envelope(
+            MessageType.RESULT,
+            "orchestrator",
+            agent_id,
+            {"status": "query_received", "query": envelope.payload.get("query")},
+            envelope.msg_id
+        ))
+
     async def _handle_tune_applied(self, agent_id: str, envelope: Envelope, ws):
         print(f"Tune applied on {agent_id}: {envelope.payload.get('strategy')} - {envelope.payload.get('changes')}")
         self.state.record_tune(agent_id, envelope.payload)
 
+    async def _handle_tune_request(self, agent_id: str, envelope: Envelope, ws):
+        print(f"Tune request from {agent_id}: {envelope.payload.get('strategy')} - {envelope.payload.get('parameters')}")
+        # Kirim acknowledgment balik
+        await self._send(ws, create_envelope(
+            MessageType.RESULT,
+            "orchestrator",
+            agent_id,
+            {"status": "tune_received", "strategy": envelope.payload.get("strategy")},
+            envelope.msg_id
+        ))
+
     async def _send(self, ws, envelope: Envelope):
         try:
-            await ws.send(envelope.json())
+            await ws.send(envelope.to_json())
         except Exception as e:
             print(f"Send error: {e}")
 

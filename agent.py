@@ -51,6 +51,9 @@ import modules.skills.income  # noqa: E402,F401
 import modules.skills.opportunities  # noqa: E402,F401
 import modules.skills.qa  # noqa: E402,F401
 import modules.skills.mihon  # noqa: E402,F401
+import modules.skills.qa_profile  # noqa: E402,F401
+import modules.skills.parallel  # noqa: E402,F401
+import modules.skills.chrome_advanced  # noqa: E402,F401
 import modules.skills.selftest  # noqa: E402,F401
 import modules.skills.system  # noqa: E402,F401
 import modules.skills.web  # noqa: E402,F401

@@ -1,0 +1,68 @@
+{
+  "skill": "qa.smoke",
+  "args": {
+    "package": "app.mihon"
+  },
+  "started_at": "2026-12-13T16:18:15",
+  "elapsed_seconds": 12.9,
+  "counts": {
+    "PASS": 5,
+    "FAIL": 0,
+    "INFO": 0,
+    "SKIP": 0
+  },
+  "meta": {
+    "device": {
+      "model": "220333QAG",
+      "serial": "d935d457",
+      "android": "13",
+      "ip": "192.168.1.3",
+      "battery": 77
+    }
+  },
+  "steps": [
+    {
+      "name": "Launch",
+      "status": "PASS",
+      "detail": "app.mihon foreground",
+      "evidence": [
+        "screenshots/01_launch.png"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "name": "UI render",
+      "status": "PASS",
+      "detail": "11 teks terlihat · contoh: ['(¬_¬)', 'Pustaka Anda kosong', 'Panduan awal mulai', 'Pustaka']",
+      "evidence": [
+        "screenshots/02_ui.png"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "name": "Interaksi swipe",
+      "status": "PASS",
+      "detail": "swipe naik/turun berhasil",
+      "evidence": [
+        "screenshots/03_after_swipe.png"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "name": "Crash / ANR",
+      "status": "PASS",
+      "detail": "tidak ada crash/ANR di logcat",
+      "evidence": [
+        "screenshots/04_final.png"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "name": "Verdict",
+      "status": "PASS",
+      "detail": "SMOKE PASS — layak lanjut ke regresi",
+      "evidence": [],
+      "duration_ms": 0
+    }
+  ]
+}

@@ -65,7 +65,7 @@ class ResearchEngine:
                 extracted_data=validated,
                 confidence=confidence,
                 execution_time_ms=exec_time,
-            ).dict()
+            ).to_dict()
 
         except Exception as e:
             return ResearchResultPayload(
@@ -75,7 +75,7 @@ class ResearchEngine:
                 extracted_data={},
                 confidence=0.0,
                 execution_time_ms=(time.time() - start_time) * 1000,
-            ).dict()
+            ).to_dict()
 
     def _needs_browser(self, query: str) -> bool:
         """Determine if query needs browser (JS-heavy, dynamic content)."""

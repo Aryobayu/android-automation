@@ -1,0 +1,90 @@
+{
+  "skill": "flow.run",
+  "args": {
+    "file": "calculator_7x8.yaml"
+  },
+  "started_at": "2026-12-13T09:33:43",
+  "elapsed_seconds": 10.0,
+  "counts": {
+    "PASS": 9,
+    "FAIL": 0,
+    "INFO": 0,
+    "SKIP": 0
+  },
+  "meta": {
+    "device": {
+      "model": "220333QAG",
+      "serial": "d935d457",
+      "android": "13",
+      "ip": "192.168.1.3",
+      "battery": 70
+    }
+  },
+  "steps": [
+    {
+      "name": "Buka kalkulator",
+      "status": "PASS",
+      "detail": "com.miui.calculator terbuka",
+      "evidence": [],
+      "duration_ms": 676
+    },
+    {
+      "name": "Tekan 7",
+      "status": "PASS",
+      "detail": "tap text='7'",
+      "evidence": [],
+      "duration_ms": 2495
+    },
+    {
+      "name": "Tekan kali",
+      "status": "PASS",
+      "detail": "tap desc='perkalian'",
+      "evidence": [],
+      "duration_ms": 1127
+    },
+    {
+      "name": "Tekan 8",
+      "status": "PASS",
+      "detail": "tap text='8'",
+      "evidence": [],
+      "duration_ms": 794
+    },
+    {
+      "name": "Tekan sama dengan",
+      "status": "PASS",
+      "detail": "tap desc='sama dengan'",
+      "evidence": [],
+      "duration_ms": 814
+    },
+    {
+      "name": "6. wait",
+      "status": "PASS",
+      "detail": "tunggu 1.0s",
+      "evidence": [],
+      "duration_ms": 1000
+    },
+    {
+      "name": "Verifikasi hasil = 56",
+      "status": "PASS",
+      "detail": "id com.miui.calculator:id/result = '= 56'",
+      "evidence": [],
+      "duration_ms": 375
+    },
+    {
+      "name": "flow_calculator_result",
+      "status": "PASS",
+      "detail": "screenshot flow_calculator_result",
+      "evidence": [
+        "screenshots/flow_calculator_result.png"
+      ],
+      "duration_ms": 779
+    },
+    {
+      "name": "Kembali ke home",
+      "status": "PASS",
+      "detail": "home",
+      "evidence": [],
+      "duration_ms": 858
+    }
+  ]
+}

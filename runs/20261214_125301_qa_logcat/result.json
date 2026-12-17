@@ -1,0 +1,35 @@
+{
+  "skill": "qa.logcat",
+  "args": {
+    "package": "app.mihon",
+    "lines": 800
+  },
+  "started_at": "2026-12-14T12:53:01",
+  "elapsed_seconds": 2.7,
+  "counts": {
+    "PASS": 1,
+    "FAIL": 0,
+    "INFO": 0,
+    "SKIP": 0
+  },
+  "meta": {
+    "device": {
+      "model": "220333QAG",
+      "serial": "d935d457",
+      "android": "13",
+      "ip": "192.168.1.3",
+      "battery": 49
+    }
+  },
+  "steps": [
+    {
+      "name": "Crash / ANR",
+      "status": "PASS",
+      "detail": "tidak ada crash/ANR di logcat",
+      "evidence": [
+        "screenshots/logcat_final.png"
+      ],
+      "duration_ms": 0
+    }
+  ]
+}

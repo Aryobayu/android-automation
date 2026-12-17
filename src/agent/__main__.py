@@ -11,7 +11,6 @@ import uuid
 from pathlib import Path
 
 import websockets
-from pydantic import BaseModel
 
 # Add src to path
 sys.path.insert(0, str(Path(__file__).parent))
@@ -98,13 +97,13 @@ class DeviceAgent:
             MessageType.METRICS,
             "agent",
             "orchestrator",
-            metrics.dict() if hasattr(metrics, 'dict') else metrics
+            metrics.to_dict() if hasattr(metrics, 'to_dict') else metrics
         ))
 
     async def _receive_loop(self):
         try:
             async for message in self.websocket:
-                envelope = Envelope.parse_raw(message)
+                envelope = Envelope.from_json(message)
                 await self._dispatch(envelope)
         except websockets.ConnectionClosed:
             print(f"[{self.agent_id}] Disconnected from orchestrator")
@@ -218,7 +217,7 @@ class DeviceAgent:
     async def _send(self, envelope: Envelope):
         if self.websocket:
             try:
-                await self.websocket.send(envelope.json())
+                await self.websocket.send(envelope.to_json())
             except Exception as e:
                 print(f"[{self.agent_id}] Send error: {e}")
 

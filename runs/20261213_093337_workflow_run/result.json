@@ -1,0 +1,78 @@
+{
+  "skill": "workflow.run",
+  "args": {
+    "name": "device_nightly",
+    "resume": false,
+    "dry_run": false
+  },
+  "started_at": "2026-12-13T09:33:37",
+  "elapsed_seconds": 5.2,
+  "counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "INFO": 2,
+    "SKIP": 0
+  },
+  "meta": {
+    "device": {
+      "model": "220333QAG",
+      "brand": "Redmi",
+      "android": "13",
+      "sdk": 33,
+      "serial": "d935d457",
+      "ip": "192.168.1.3",
+      "battery_level": 70,
+      "battery_status": "discharging",
+      "battery_temp_c": 35.3,
+      "storage_total": "102G",
+      "storage_used": "49G",
+      "storage_free": "53G",
+      "storage_percent": "49%",
+      "screen_on": true,
+      "current_package": "com.android.settings",
+      "current_activity": ".SubSettings",
+      "uptime_hours": 1.6
+    }
+  },
+  "steps": [
+    {
+      "name": "Device health",
+      "status": "INFO",
+      "detail": "220333QAG · Android 13 (API 33) · baterai 70% discharging (35.3°C) · storage 53G free (49% terpakai) · IP 192.168.1.3 · uptime 1.6 jam · layar on",
+      "evidence": [
+        "screenshots/current_screen.png"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "name": "Kesehatan device",
+      "status": "PASS",
+      "detail": "skill system.health selesai: {",
+      "evidence": [],
+      "duration_ms": 0
+    },
+    {
+      "name": "Notifikasi",
+      "status": "INFO",
+      "detail": "com.whatsapp (6), com.google.android.gm (6), com.duolingo (4), com.google.android.googlequicksearchbox (4), com.google.android.gms (3), com.freereels.app (2)",
+      "evidence": [
+        "screenshots/notification_shade.png"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "name": "Ringkasan notifikasi",
+      "status": "PASS",
+      "detail": "skill system.notifications selesai: [",
+      "evidence": [],
+      "duration_ms": 0
+    },
+    {
+      "name": "Kembali ke home",
+      "status": "PASS",
+      "detail": "home",
+      "evidence": [],
+      "duration_ms": 0
+    }
+  ]
+}

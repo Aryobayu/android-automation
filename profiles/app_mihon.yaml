@@ -1,0 +1,177 @@
+name: "Mihon Full Flow Test"
+package: "app.mihon"
+description: "Complete Mihon test flow: launch → discover → add source → browse manga → read chapter → navigation"
+version: "1.0"
+
+continue_on_error: true
+retry_limit: 3
+default_wait: 2.0
+
+steps:
+  - id: "launch"
+    name: "Launch Mihon App"
+    action: "open_app"
+    selector:
+      package: "app.mihon"
+    wait_after: 3.0
+    screenshot: true
+    verify:
+      action: "assert_current_app"
+      package: "app.mihon"
+
+  - id: "verify_empty_library"
+    name: "Verify Empty Library State"
+    action: "assert_text"
+    selector:
+      text: "kosong"
+    verify:
+      contains: true
+    wait_after: 1.0
+    screenshot: true
+
+  - id: "tap_discover"
+    name: "Navigate to Discover (Jelajahi) Tab"
+    action: "tap_find"
+    target: "Jelajahi"
+    selector:
+      text: "Jelajahi"
+      contains: "Jelajahi"
+    wait_after: 2.0
+    screenshot: true
+
+  - id: "verify_discover"
+    name: "Verify Discover Screen Loaded"
+    action: "assert_text"
+    selector:
+      text: "Sumber"
+    verify:
+      contains: true
+    wait_after: 1.0
+    screenshot: true
+
+  - id: "tap_source_komiku"
+    name: "Select Source: Komiku"
+    action: "tap_find"
+    target: "Komiku"
+    selector:
+      text: "Komiku"
+      contains: "Komiku"
+    wait_after: 3.0
+    screenshot: true
+
+  - id: "verify_source_loaded"
+    name: "Verify Source Loaded (Manga List)"
+    action: "wait_text"
+    selector:
+      text: "Chapter"
+    verify:
+      contains: true
+    wait_after: 2.0
+    screenshot: true
+
+  - id: "tap_manga_one_piece"
+    name: "Open Manga: One Piece"
+    action: "tap_find"
+    target: "One Piece"
+    selector:
+      text: "One Piece"
+      contains: "One Piece"
+    wait_after: 3.0
+    screenshot: true
+
+  - id: "verify_manga_detail"
+    name: "Verify Manga Detail Screen"
+    action: "assert_text"
+    selector:
+      text: "Chapter"
+    verify:
+      contains: true
+    wait_after: 1.0
+    screenshot: true
+
+  - id: "tap_latest_chapter"
+    name: "Open Latest Chapter"
+    action: "tap_find"
+    target: "Chapter"
+    selector:
+      text: "Chapter"
+      contains: "Chapter"
+    wait_after: 5.0
+    screenshot: true
+
+  - id: "verify_reader"
+    name: "Verify Reader Opened"
+    action: "wait_text"
+    selector:
+      text: "1 /"
+    verify:
+      contains: true
+    wait_after: 2.0
+    screenshot: true
+
+  - id: "test_webview_fallback"
+    name: "Test WebView Fallback (if error)"
+    action: "tap_find"
+    target: "Buka dalam WebView"
+    selector:
+      text: "Buka dalam WebView"
+      contains: "WebView"
+    wait_after: 3.0
+    screenshot: true
+    # This step may fail if no error - continue_on_error handles it
+
+  - id: "test_retry_fallback"
+    name: "Test Retry Fallback (if error)"
+    action: "tap_find"
+    target: "Coba lagi"
+    selector:
+      text: "Coba lagi"
+      contains: "Retry"
+    wait_after: 5.0
+    screenshot: true
+
+  - id: "reader_swipe_left"
+    name: "Swipe Left (Next Page)"
+    action: "swipe"
+    selector:
+      direction: "left"
+      scale: 0.5
+    wait_after: 1.0
+    screenshot: true
+
+  - id: "reader_swipe_right"
+    name: "Swipe Right (Previous Page)"
+    action: "swipe"
+    selector:
+      direction: "right"
+      scale: 0.5
+    wait_after: 1.0
+    screenshot: true
+
+  - id: "nav_prev_chapter"
+    name: "Navigate to Previous Chapter"
+    action: "tap_find"
+    target: "Sebelumnya"
+    selector:
+      text: "Sebelumnya"
+      contains: "Sebelumnya"
+    wait_after: 3.0
+    screenshot: true
+
+  - id: "verify_chapter_nav"
+    name: "Verify Chapter Navigation Worked"
+    action: "assert_text"
+    selector:
+      text: "Chapter"
+    verify:
+      contains: true
+    wait_after: 1.0
+    screenshot: true
+
+  - id: "crash_check"
+    name: "Crash/ANR Logcat Check"
+    action: "log"
+    selector:
+      message: "Checking logcat for crashes/ANRs..."
+    wait_after: 0.5
+    screenshot: true

@@ -1,0 +1,78 @@
+{
+  "skill": "workflow.run",
+  "args": {
+    "name": "navigate_settings",
+    "resume": false,
+    "dry_run": false
+  },
+  "started_at": "2026-12-13T09:32:12",
+  "elapsed_seconds": 17.1,
+  "counts": {
+    "PASS": 7,
+    "FAIL": 0,
+    "INFO": 0,
+    "SKIP": 0
+  },
+  "meta": {
+    "device": {
+      "model": "220333QAG",
+      "serial": "d935d457",
+      "android": "13",
+      "ip": "192.168.1.3",
+      "battery": 71
+    }
+  },
+  "steps": [
+    {
+      "name": "Buka Setelan",
+      "status": "PASS",
+      "detail": "com.android.settings terbuka",
+      "evidence": [],
+      "duration_ms": 0
+    },
+    {
+      "name": "Tutup dialog",
+      "status": "PASS",
+      "detail": "tidak ada dialog",
+      "evidence": [],
+      "duration_ms": 0
+    },
+    {
+      "name": "Tunggu UI stabil",
+      "status": "PASS",
+      "detail": "UI stabil setelah 2 cek",
+      "evidence": [],
+      "duration_ms": 0
+    },
+    {
+      "name": "Cari dan tap 'Tentang ponsel'",
+      "status": "PASS",
+      "detail": "tap 'Tentang ponsel' di (222, 1525)",
+      "evidence": [],
+      "duration_ms": 0
+    },
+    {
+      "name": "Tunggu halaman baru",
+      "status": "PASS",
+      "detail": "tunggu 1.5s",
+      "evidence": [],
+      "duration_ms": 0
+    },
+    {
+      "name": "Verifikasi masih di Setelan",
+      "status": "PASS",
+      "detail": "app aktif com.android.settings",
+      "evidence": [],
+      "duration_ms": 0
+    },
+    {
+      "name": "navigated",
+      "status": "PASS",
+      "detail": "screenshot navigated",
+      "evidence": [
+        "screenshots/navigated.png"
+      ],
+      "duration_ms": 0
+    }
+  ]
+}

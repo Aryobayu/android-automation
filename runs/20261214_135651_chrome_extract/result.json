@@ -1,0 +1,25 @@
+{
+  "skill": "chrome.extract",
+  "args": {
+    "url": "https://duckduckgo.com/l/?uddg=https%3A%2F%2Fdeveloper.android.com%2Ftraining%2Ftesting%2Ffundamentals&rut=31dbfb87dba77dd4ac1b33d7598ed9094e73bbdde972f591a1e3ee400f016448",
+    "mode": "json_ld"
+  },
+  "started_at": "2026-12-14T13:56:51",
+  "elapsed_seconds": 4.8,
+  "counts": {
+    "PASS": 0,
+    "FAIL": 0,
+    "INFO": 0,
+    "SKIP": 0
+  },
+  "meta": {
+    "device": {
+      "model": "220333QAG",
+      "serial": "d935d457",
+      "android": "13",
+      "ip": "192.168.1.3",
+      "battery": 35
+    }
+  },
+  "steps": []
+}

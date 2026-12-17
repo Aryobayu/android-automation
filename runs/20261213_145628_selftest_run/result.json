@@ -1,0 +1,60 @@
+{
+  "skill": "selftest.run",
+  "args": {},
+  "started_at": "2026-12-13T14:56:28",
+  "elapsed_seconds": 104.4,
+  "counts": {
+    "PASS": 4,
+    "FAIL": 1,
+    "INFO": 0,
+    "SKIP": 0
+  },
+  "meta": {
+    "device": {
+      "model": "220333QAG",
+      "serial": "d935d457",
+      "android": "13",
+      "ip": "192.168.1.3",
+      "battery": 89
+    }
+  },
+  "steps": [
+    {
+      "name": "Chrome CDP",
+      "status": "PASS",
+      "detail": "https://example.com/ · Example Domain",
+      "evidence": [
+        "screenshots/selftest_browser.png"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "name": "Upwork riset",
+      "status": "PASS",
+      "detail": "5 lowongan terbaca",
+      "evidence": [],
+      "duration_ms": 0
+    },
+    {
+      "name": "Termux",
+      "status": "FAIL",
+      "detail": "Perintah Termux tidak selesai dalam 90s. Script: /sdcard/agent/termux/run_1797148600358.sh. Cek layar Termux.",
+      "evidence": [],
+      "duration_ms": 0
+    },
+    {
+      "name": "Unzip device",
+      "status": "PASS",
+      "detail": "1 file · engine=device · /sdcard/agent/files/extracted_selftest_1797148691",
+      "evidence": [],
+      "duration_ms": 0
+    },
+    {
+      "name": "Freelancer API",
+      "status": "PASS",
+      "detail": "5 proyek publik terbaca",
+      "evidence": [],
+      "duration_ms": 0
+    }
+  ]
+}

@@ -1,0 +1,729 @@
+{
+  "meta": {
+    "title": "At My Worst - Typo Lyric Video",
+    "audioPath": "/ssstik.io_1797493336645.mp3",
+    "durationSec": 27.64,
+    "totalFrames": 829,
+    "fps": 30,
+    "canvas": { "width": 576, "height": 1024 },
+    "styleSpecVersion": "mimo-v1",
+    "fontFamily": "JetBrains Mono",
+    "fontSize": 30,
+    "lineHeight": 78,
+    "charPitch": 18
+  },
+  "palette": {
+    "keyword": "#ffffff",
+    "function": "#fffff0",
+    "string": "#f0ffff",
+    "identifier": "#f8f8ff",
+    "comment": "#d0e0ff",
+    "cursor": "#00ffff",
+    "activeLineStrip": "rgba(200,220,255,0.3)",
+    "backgroundBase": "#010407",
+    "backgroundHaze": "#0c1326",
+    "warmGlow": "rgba(255,140,60,0.10)",
+    "watermark": "#6f6e78",
+    "squiggle": "#fffff0",
+    "badge": "#fffff0",
+    "glowKeyword": "#ff88cc",
+    "glowFunction": "#ffe8a0",
+    "glowString": "#a0ffea",
+    "glowIdentifier": "#cce0ff"
+  },
+  "scenes": [
+    {
+      "id": "S0",
+      "name": "Cold Open / Intro",
+      "startFrame": 0,
+      "endFrame": 102,
+      "cameraPhase": 1,
+      "zoomStart": 1.0,
+      "zoomEnd": 1.8,
+      "particleDensity": 0.1,
+      "showEditorChrome": true
+    },
+    {
+      "id": "S1",
+      "name": "Verse Fragment",
+      "startFrame": 102,
+      "endFrame": 351,
+      "cameraPhase": 2,
+      "zoomStart": 1.8,
+      "zoomEnd": 1.3,
+      "particleDensity": 0.15,
+      "showEditorChrome": false
+    },
+    {
+      "id": "S2",
+      "name": "Pre-Chorus Transition",
+      "startFrame": 351,
+      "endFrame": 378,
+      "cameraPhase": 2,
+      "zoomStart": 1.3,
+      "zoomEnd": 1.1,
+      "particleDensity": 0.2,
+      "showEditorChrome": false
+    },
+    {
+      "id": "S3",
+      "name": "Chorus Peak",
+      "startFrame": 378,
+      "endFrame": 810,
+      "cameraPhase": 3,
+      "zoomStart": 1.1,
+      "zoomEnd": 0.6,
+      "pullBackStartFrame": 522,
+      "particleDensity": 0.35,
+      "showEditorChrome": false
+    },
+    {
+      "id": "S4",
+      "name": "Fade Out / Tag",
+      "startFrame": 810,
+      "endFrame": 829,
+      "cameraPhase": 3,
+      "zoomStart": 0.6,
+      "zoomEnd": 0.5,
+      "fadeOutStartFrame": 810,
+      "particleDensity": 0.1,
+      "showEditorChrome": false
+    }
+  ],
+  "lines": [
+    {
+      "id": "S0-L01",
+      "scene": "S0",
+      "startFrame": 0,
+      "endFrame": 24,
+      "startSec": 0.00,
+      "endSec": 0.80,
+      "code": "# from hati import kamu",
+      "tokens": [
+        { "text": "# ", "type": "comment", "startChar": 0, "endChar": 2 },
+        { "text": "from", "type": "keyword", "startChar": 2, "endChar": 6 },
+        { "text": " ", "type": "identifier", "startChar": 6, "endChar": 7 },
+        { "text": "hati", "type": "identifier", "startChar": 7, "endChar": 11 },
+        { "text": " ", "type": "identifier", "startChar": 11, "endChar": 12 },
+        { "text": "import", "type": "keyword", "startChar": 12, "endChar": 18 },
+        { "text": " ", "type": "identifier", "startChar": 18, "endChar": 19 },
+        { "text": "kamu", "type": "identifier", "startChar": 19, "endChar": 23 }
+      ],
+      "typingSpeed": 0,
+      "pauseAfter": 0.8,
+      "isPreWritten": true,
+      "visual": {
+        "activeLineY": 0.47,
+        "bandThickness": 32,
+        "tiltDeg": -6.0,
+        "glowIntensity": 0.3,
+        "squiggle": false,
+        "reflectionOpacity": 0.2,
+        "cameraZoom": 1.0,
+        "cameraPhase": 1,
+        "particleDensity": 0.1
+      }
+    },
+    {
+      "id": "S0-L02",
+      "scene": "S0",
+      "startFrame": 24,
+      "endFrame": 48,
+      "startSec": 0.80,
+      "endSec": 1.60,
+      "code": "def multo(hati):",
+      "tokens": [
+        { "text": "def ", "type": "keyword", "startChar": 0, "endChar": 4 },
+        { "text": "multo", "type": "function", "startChar": 4, "endChar": 9 },
+        { "text": "(", "type": "identifier", "startChar": 9, "endChar": 10 },
+        { "text": "hati", "type": "identifier", "startChar": 10, "endChar": 14 },
+        { "text": ")", "type": "identifier", "startChar": 14, "endChar": 15 },
+        { "text": ":", "type": "identifier", "startChar": 15, "endChar": 16 }
+      ],
+      "typingSpeed": 0,
+      "pauseAfter": 0.8,
+      "isPreWritten": true,
+      "visual": {
+        "activeLineY": 0.47,
+        "bandThickness": 32,
+        "tiltDeg": -5.5,
+        "glowIntensity": 0.4,
+        "squiggle": false,
+        "reflectionOpacity": 0.25,
+        "cameraZoom": 1.4,
+        "cameraPhase": 1,
+        "particleDensity": 0.1
+      }
+    },
+    {
+      "id": "S0-L03",
+      "scene": "S0",
+      "startFrame": 48,
+      "endFrame": 72,
+      "startSec": 1.60,
+      "endSec": 2.40,
+      "code": "    ilaw = \"Pasindi na ng ilaw\"",
+      "tokens": [
+        { "text": "    ", "type": "identifier", "startChar": 0, "endChar": 4 },
+        { "text": "ilaw", "type": "identifier", "startChar": 4, "endChar": 8 },
+        { "text": " ", "type": "identifier", "startChar": 8, "endChar": 9 },
+        { "text": "=", "type": "identifier", "startChar": 9, "endChar": 10 },
+        { "text": " ", "type": "identifier", "startChar": 10, "endChar": 11 },
+        { "text": "\"", "type": "string", "startChar": 11, "endChar": 12 },
+        { "text": "Pasindi na ng ilaw", "type": "string", "startChar": 12, "endChar": 30 },
+        { "text": "\"", "type": "string", "startChar": 30, "endChar": 31 }
+      ],
+      "typingSpeed": 0,
+      "pauseAfter": 1.0,
+      "isPreWritten": true,
+      "visual": {
+        "activeLineY": 0.47,
+        "bandThickness": 32,
+        "tiltDeg": -4.8,
+        "glowIntensity": 0.5,
+        "squiggle": false,
+        "reflectionOpacity": 0.3,
+        "cameraZoom": 1.6,
+        "cameraPhase": 1,
+        "particleDensity": 0.1
+      }
+    },
+    {
+      "id": "S0-L04",
+      "scene": "S0",
+      "startFrame": 72,
+      "endFrame": 102,
+      "startSec": 2.40,
+      "endSec": 3.40,
+      "code": "    # Ng damdamin ko",
+      "tokens": [
+        { "text": "    ", "type": "identifier", "startChar": 0, "endChar": 4 },
+        { "text": "# ", "type": "comment", "startChar": 4, "endChar": 6 },
+        { "text": "Ng damdamin ko", "type": "comment", "startChar": 6, "endChar": 20 }
+      ],
+      "typingSpeed": 0,
+      "pauseAfter": 0.0,
+      "isPreWritten": true,
+      "visual": {
+        "activeLineY": 0.47,
+        "bandThickness": 28,
+        "tiltDeg": -4.0,
+        "glowIntensity": 0.3,
+        "squiggle": false,
+        "reflectionOpacity": 0.35,
+        "cameraZoom": 1.8,
+        "cameraPhase": 1,
+        "particleDensity": 0.1
+      }
+    },
+    {
+      "id": "S1-L01",
+      "scene": "S1",
+      "startFrame": 102,
+      "endFrame": 177,
+      "startSec": 3.40,
+      "endSec": 5.90,
+      "code": "can_i_call_you_baby()",
+      "tokens": [
+        { "text": "can_i_call_you_baby", "type": "function", "startChar": 0, "endChar": 21 },
+        { "text": "()", "type": "identifier", "startChar": 21, "endChar": 23 }
+      ],
+      "typingSpeed": 9,
+      "pauseAfter": 0.4,
+      "isPreWritten": false,
+      "visual": {
+        "activeLineY": 0.47,
+        "bandThickness": 32,
+        "tiltDeg": -3.2,
+        "glowIntensity": 0.5,
+        "squiggle": false,
+        "reflectionOpacity": 0.35,
+        "cameraZoom": 1.7,
+        "cameraPhase": 2,
+        "particleDensity": 0.12
+      }
+    },
+    {
+      "id": "S1-L02",
+      "scene": "S1",
+      "startFrame": 177,
+      "endFrame": 252,
+      "startSec": 5.90,
+      "endSec": 8.40,
+      "code": "can_you_be_my_friend()",
+      "tokens": [
+        { "text": "can_you_be_my_", "type": "function", "startChar": 0, "endChar": 14 },
+        { "text": "friend", "type": "string", "startChar": 14, "endChar": 20, "effects": { "squiggle": true, "glowRadius": 14 } },
+        { "text": "()", "type": "identifier", "startChar": 20, "endChar": 22 }
+      ],
+      "typingSpeed": 9,
+      "pauseAfter": 0.4,
+      "isPreWritten": false,
+      "visual": {
+        "activeLineY": 0.47,
+        "bandThickness": 32,
+        "tiltDeg": -2.8,
+        "glowIntensity": 0.6,
+        "squiggle": true,
+        "reflectionOpacity": 0.35,
+        "cameraZoom": 1.6,
+        "cameraPhase": 2,
+        "particleDensity": 0.13
+      }
+    },
+    {
+      "id": "S1-L03",
+      "scene": "S1",
+      "startFrame": 252,
+      "endFrame": 327,
+      "startSec": 8.40,
+      "endSec": 10.90,
+      "code": "can_you_be_my_lover()",
+      "tokens": [
+        { "text": "can_you_be_my_", "type": "function", "startChar": 0, "endChar": 14 },
+        { "text": "lover", "type": "string", "startChar": 14, "endChar": 19, "effects": { "squiggle": true, "glowRadius": 18, "scale": 1.02 } },
+        { "text": "()", "type": "identifier", "startChar": 19, "endChar": 21 }
+      ],
+      "typingSpeed": 9,
+      "pauseAfter": 0.4,
+      "isPreWritten": false,
+      "visual": {
+        "activeLineY": 0.47,
+        "bandThickness": 34,
+        "tiltDeg": -2.2,
+        "glowIntensity": 0.7,
+        "squiggle": true,
+        "reflectionOpacity": 0.4,
+        "cameraZoom": 1.5,
+        "cameraPhase": 2,
+        "particleDensity": 0.14
+      }
+    },
+    {
+      "id": "S1-L04",
+      "scene": "S1",
+      "startFrame": 327,
+      "endFrame": 351,
+      "startSec": 10.90,
+      "endSec": 11.70,
+      "code": "until_the_very_end()",
+      "tokens": [
+        { "text": "until_the_very_", "type": "identifier", "startChar": 0, "endChar": 15 },
+        { "text": "end", "type": "keyword", "startChar": 15, "endChar": 18, "effects": { "squiggle": true, "glowRadius": 16 } },
+        { "text": "()", "type": "identifier", "startChar": 18, "endChar": 20 }
+      ],
+      "typingSpeed": 12,
+      "pauseAfter": 0.2,
+      "isPreWritten": false,
+      "visual": {
+        "activeLineY": 0.47,
+        "bandThickness": 36,
+        "tiltDeg": -1.8,
+        "glowIntensity": 0.8,
+        "squiggle": true,
+        "reflectionOpacity": 0.45,
+        "cameraZoom": 1.4,
+        "cameraPhase": 2,
+        "particleDensity": 0.15
+      }
+    },
+    {
+      "id": "S2-L01",
+      "scene": "S2",
+      "startFrame": 351,
+      "endFrame": 363,
+      "startSec": 11.70,
+      "endSec": 12.10,
+      "code": "i_will_be_there()",
+      "tokens": [
+        { "text": "i_", "type": "identifier", "startChar": 0, "endChar": 2 },
+        { "text": "will", "type": "keyword", "startChar": 2, "endChar": 6 },
+        { "text": "_be_there", "type": "function", "startChar": 6, "endChar": 15 },
+        { "text": "()", "type": "identifier", "startChar": 15, "endChar": 17 }
+      ],
+      "typingSpeed": 14,
+      "pauseAfter": 0.15,
+      "isPreWritten": false,
+      "visual": {
+        "activeLineY": 0.47,
+        "bandThickness": 38,
+        "tiltDeg": -1.5,
+        "glowIntensity": 0.85,
+        "squiggle": false,
+        "reflectionOpacity": 0.48,
+        "cameraZoom": 1.25,
+        "cameraPhase": 2,
+        "particleDensity": 0.18
+      }
+    },
+    {
+      "id": "S2-L02",
+      "scene": "S2",
+      "startFrame": 363,
+      "endFrame": 378,
+      "startSec": 12.10,
+      "endSec": 12.60,
+      "code": "when_you_need_me()",
+      "tokens": [
+        { "text": "when_you_", "type": "identifier", "startChar": 0, "endChar": 9 },
+        { "text": "need", "type": "keyword", "startChar": 9, "endChar": 13, "effects": { "squiggle": true, "glowRadius": 16 } },
+        { "text": "_me", "type": "string", "startChar": 13, "endChar": 16 },
+        { "text": "()", "type": "identifier", "startChar": 16, "endChar": 18 }
+      ],
+      "typingSpeed": 16,
+      "pauseAfter": 0.1,
+      "isPreWritten": false,
+      "visual": {
+        "activeLineY": 0.47,
+        "bandThickness": 40,
+        "tiltDeg": -1.2,
+        "glowIntensity": 0.9,
+        "squiggle": true,
+        "reflectionOpacity": 0.5,
+        "cameraZoom": 1.15,
+        "cameraPhase": 2,
+        "particleDensity": 0.2
+      }
+    },
+    {
+      "id": "S3-L01",
+      "scene": "S3",
+      "startFrame": 378,
+      "endFrame": 426,
+      "startSec": 12.60,
+      "endSec": 14.20,
+      "code": "cause_im_at_my_worst()",
+      "tokens": [
+        { "text": "cause", "type": "keyword", "startChar": 0, "endChar": 5 },
+        { "text": "_im_at_my_", "type": "identifier", "startChar": 5, "endChar": 15 },
+        { "text": "worst", "type": "keyword", "startChar": 15, "endChar": 20, "effects": { "squiggle": true, "glowRadius": 28 } },
+        { "text": "()", "type": "identifier", "startChar": 20, "endChar": 22 }
+      ],
+      "typingSpeed": 14,
+      "pauseAfter": 0.2,
+      "isPreWritten": false,
+      "visual": {
+        "activeLineY": 0.47,
+        "bandThickness": 40,
+        "tiltDeg": -2.0,
+        "glowIntensity": 0.95,
+        "squiggle": true,
+        "reflectionOpacity": 0.5,
+        "cameraZoom": 1.1,
+        "cameraPhase": 2,
+        "particleDensity": 0.25
+      }
+    },
+    {
+      "id": "S3-L02",
+      "scene": "S3",
+      "startFrame": 426,
+      "endFrame": 474,
+      "startSec": 14.20,
+      "endSec": 15.80,
+      "code": "at_my_worst()",
+      "tokens": [
+        { "text": "at_my_", "type": "identifier", "startChar": 0, "endChar": 6 },
+        { "text": "worst", "type": "keyword", "startChar": 6, "endChar": 11, "effects": { "squiggle": true, "glowRadius": 28 } },
+        { "text": "()", "type": "identifier", "startChar": 11, "endChar": 13 }
+      ],
+      "typingSpeed": 15,
+      "pauseAfter": 0.2,
+      "isPreWritten": false,
+      "visual": {
+        "activeLineY": 0.47,
+        "bandThickness": 40,
+        "tiltDeg": -2.5,
+        "glowIntensity": 0.95,
+        "squiggle": true,
+        "reflectionOpacity": 0.5,
+        "cameraZoom": 1.08,
+        "cameraPhase": 2,
+        "particleDensity": 0.28
+      }
+    },
+    {
+      "id": "S3-L03",
+      "scene": "S3",
+      "startFrame": 474,
+      "endFrame": 522,
+      "startSec": 15.80,
+      "endSec": 17.40,
+      "code": "you_still_love_me()",
+      "tokens": [
+        { "text": "you_", "type": "identifier", "startChar": 0, "endChar": 4 },
+        { "text": "still", "type": "keyword", "startChar": 4, "endChar": 9 },
+        { "text": "_", "type": "identifier", "startChar": 9, "endChar": 10 },
+        { "text": "love", "type": "string", "startChar": 10, "endChar": 14, "effects": { "glowRadius": 26, "scale": 1.03 } },
+        { "text": "_me", "type": "string", "startChar": 14, "endChar": 17 },
+        { "text": "()", "type": "identifier", "startChar": 17, "endChar": 19 }
+      ],
+      "typingSpeed": 13,
+      "pauseAfter": 0.2,
+      "isPreWritten": false,
+      "visual": {
+        "activeLineY": 0.47,
+        "bandThickness": 42,
+        "tiltDeg": -3.0,
+        "glowIntensity": 1.0,
+        "squiggle": false,
+        "reflectionOpacity": 0.55,
+        "cameraZoom": 1.05,
+        "cameraPhase": 3,
+        "particleDensity": 0.3
+      }
+    },
+    {
+      "id": "S3-L04",
+      "scene": "S3",
+      "startFrame": 522,
+      "endFrame": 570,
+      "startSec": 17.40,
+      "endSec": 19.00,
+      "code": "at_my_worst()",
+      "tokens": [
+        { "text": "at_my_", "type": "identifier", "startChar": 0, "endChar": 6 },
+        { "text": "worst", "type": "keyword", "startChar": 6, "endChar": 11, "effects": { "squiggle": true, "glowRadius": 30 } },
+        { "text": "()", "type": "identifier", "startChar": 11, "endChar": 13 }
+      ],
+      "typingSpeed": 15,
+      "pauseAfter": 0.2,
+      "isPreWritten": false,
+      "visual": {
+        "activeLineY": 0.47,
+        "bandThickness": 42,
+        "tiltDeg": -3.5,
+        "glowIntensity": 1.0,
+        "squiggle": true,
+        "reflectionOpacity": 0.55,
+        "cameraZoom": 1.0,
+        "cameraPhase": 3,
+        "particleDensity": 0.32
+      }
+    },
+    {
+      "id": "S3-L05",
+      "scene": "S3",
+      "startFrame": 570,
+      "endFrame": 618,
+      "startSec": 19.00,
+      "endSec": 20.60,
+      "code": "when_im_at_my_best()",
+      "tokens": [
+        { "text": "when_im_at_my_", "type": "identifier", "startChar": 0, "endChar": 14 },
+        { "text": "best", "type": "function", "startChar": 14, "endChar": 18, "effects": { "glowRadius": 24 } },
+        { "text": "()", "type": "identifier", "startChar": 18, "endChar": 20 }
+      ],
+      "typingSpeed": 13,
+      "pauseAfter": 0.2,
+      "isPreWritten": false,
+      "visual": {
+        "activeLineY": 0.47,
+        "bandThickness": 42,
+        "tiltDeg": -4.0,
+        "glowIntensity": 0.95,
+        "squiggle": false,
+        "reflectionOpacity": 0.58,
+        "cameraZoom": 0.95,
+        "cameraPhase": 3,
+        "particleDensity": 0.33
+      }
+    },
+    {
+      "id": "S3-L06",
+      "scene": "S3",
+      "startFrame": 618,
+      "endFrame": 666,
+      "startSec": 20.60,
+      "endSec": 22.20,
+      "code": "or_at_my_worst()",
+      "tokens": [
+        { "text": "or", "type": "keyword", "startChar": 0, "endChar": 2 },
+        { "text": "_at_my_", "type": "identifier", "startChar": 2, "endChar": 9 },
+        { "text": "worst", "type": "keyword", "startChar": 9, "endChar": 14, "effects": { "squiggle": true, "glowRadius": 30 } },
+        { "text": "()", "type": "identifier", "startChar": 14, "endChar": 16 }
+      ],
+      "typingSpeed": 14,
+      "pauseAfter": 0.2,
+      "isPreWritten": false,
+      "visual": {
+        "activeLineY": 0.47,
+        "bandThickness": 44,
+        "tiltDeg": -4.5,
+        "glowIntensity": 1.0,
+        "squiggle": true,
+        "reflectionOpacity": 0.6,
+        "cameraZoom": 0.9,
+        "cameraPhase": 3,
+        "particleDensity": 0.34
+      }
+    },
+    {
+      "id": "S3-L07",
+      "scene": "S3",
+      "startFrame": 666,
+      "endFrame": 714,
+      "startSec": 22.20,
+      "endSec": 23.80,
+      "code": "you_stay_by_my_side()",
+      "tokens": [
+        { "text": "you_", "type": "identifier", "startChar": 0, "endChar": 4 },
+        { "text": "stay", "type": "string", "startChar": 4, "endChar": 8, "effects": { "glowRadius": 22 } },
+        { "text": "_by_my_", "type": "identifier", "startChar": 8, "endChar": 15 },
+        { "text": "side", "type": "identifier", "startChar": 15, "endChar": 19 },
+        { "text": "()", "type": "identifier", "startChar": 19, "endChar": 21 }
+      ],
+      "typingSpeed": 12,
+      "pauseAfter": 0.2,
+      "isPreWritten": false,
+      "visual": {
+        "activeLineY": 0.47,
+        "bandThickness": 44,
+        "tiltDeg": -5.0,
+        "glowIntensity": 0.95,
+        "squiggle": false,
+        "reflectionOpacity": 0.6,
+        "cameraZoom": 0.85,
+        "cameraPhase": 3,
+        "particleDensity": 0.35
+      }
+    },
+    {
+      "id": "S3-L08",
+      "scene": "S3",
+      "startFrame": 714,
+      "endFrame": 762,
+      "startSec": 23.80,
+      "endSec": 25.40,
+      "code": "through_every_storm()",
+      "tokens": [
+        { "text": "through_every_", "type": "identifier", "startChar": 0, "endChar": 14 },
+        { "text": "storm", "type": "keyword", "startChar": 14, "endChar": 19, "effects": { "squiggle": true, "glowRadius": 32 } },
+        { "text": "()", "type": "identifier", "startChar": 19, "endChar": 21 }
+      ],
+      "typingSpeed": 13,
+      "pauseAfter": 0.2,
+      "isPreWritten": false,
+      "visual": {
+        "activeLineY": 0.47,
+        "bandThickness": 46,
+        "tiltDeg": -5.5,
+        "glowIntensity": 1.0,
+        "squiggle": true,
+        "reflectionOpacity": 0.6,
+        "cameraZoom": 0.75,
+        "cameraPhase": 3,
+        "particleDensity": 0.35
+      }
+    },
+    {
+      "id": "S3-L09",
+      "scene": "S3",
+      "startFrame": 762,
+      "endFrame": 810,
+      "startSec": 25.40,
+      "endSec": 27.00,
+      "code": "at_my_worst()",
+      "tokens": [
+        { "text": "at_my_", "type": "identifier", "startChar": 0, "endChar": 6 },
+        { "text": "worst", "type": "keyword", "startChar": 6, "endChar": 11, "effects": { "squiggle": true, "glowRadius": 32 } },
+        { "text": "()", "type": "identifier", "startChar": 11, "endChar": 13 }
+      ],
+      "typingSpeed": 15,
+      "pauseAfter": 0.0,
+      "isPreWritten": false,
+      "visual": {
+        "activeLineY": 0.47,
+        "bandThickness": 48,
+        "tiltDeg": -6.0,
+        "glowIntensity": 1.0,
+        "squiggle": true,
+        "reflectionOpacity": 0.6,
+        "cameraZoom": 0.6,
+        "cameraPhase": 3,
+        "particleDensity": 0.35
+      }
+    },
+    {
+      "id": "S4-L01",
+      "scene": "S4",
+      "startFrame": 810,
+      "endFrame": 819,
+      "startSec": 27.00,
+      "endSec": 27.30,
+      "code": "return hati",
+      "tokens": [
+        { "text": "return", "type": "keyword", "startChar": 0, "endChar": 6 },
+        { "text": " ", "type": "identifier", "startChar": 6, "endChar": 7 },
+        { "text": "hati", "type": "function", "startChar": 7, "endChar": 11 }
+      ],
+      "typingSpeed": 4,
+      "pauseAfter": 0.2,
+      "isPreWritten": false,
+      "visual": {
+        "activeLineY": 0.47,
+        "bandThickness": 30,
+        "tiltDeg": -4.0,
+        "glowIntensity": 0.4,
+        "squiggle": false,
+        "reflectionOpacity": 0.3,
+        "cameraZoom": 0.55,
+        "cameraPhase": 3,
+        "particleDensity": 0.1
+      }
+    },
+    {
+      "id": "S4-L02",
+      "scene": "S4",
+      "startFrame": 819,
+      "endFrame": 829,
+      "startSec": 27.30,
+      "endSec": 27.64,
+      "code": "end",
+      "tokens": [
+        { "text": "end", "type": "keyword", "startChar": 0, "endChar": 3 }
+      ],
+      "typingSpeed": 0,
+      "pauseAfter": 0.0,
+      "isPreWritten": true,
+      "visual": {
+        "activeLineY": 0.47,
+        "bandThickness": 20,
+        "tiltDeg": -3.0,
+        "glowIntensity": 0.2,
+        "squiggle": false,
+        "reflectionOpacity": 0.1,
+        "cameraZoom": 0.5,
+        "cameraPhase": 3,
+        "particleDensity": 0.05
+      }
+    }
+  ],
+  "cameraCurves": {
+    "phase1": { "easing": "cubic-bezier(0.25, 0.46, 0.45, 0.94)", "description": "Smooth zoom-in from full card to active line" },
+    "phase2": { "easing": "cubic-bezier(0.33, 0.66, 0.66, 1.0)", "description": "Gentle zoom-out following typing, with slow noise roll" },
+    "phase3": { "easing": "cubic-bezier(0.55, 0.055, 0.675, 0.19)", "description": "Accelerated pull-back + fade out" },
+    "rollNoise": { "amplitudeDeg": 4.5, "periodSec": 10, "description": "Slow camera roll fluctuation -9.3 to +0.5 deg" }
+  },
+  "particleSystem": {
+    "stars": { "count": 60, "sizeRange": [1, 2], "color": "#cfe0ff", "opacity": 0.5, "driftSpeed": 15, "driftDirection": "down" },
+    "bokeh": { "count": 30, "sizeRange": [8, 40], "blur": 12, "opacity": 0.15, "driftSpeed": 25, "driftDirection": "down" },
+    "densityByScene": { "S0": 0.1, "S1": 0.15, "S2": 0.2, "S3": 0.35, "S4": 0.1 }
+  },
+  "effects": {
+    "glow": { "baseRadius": 18, "maxRadius": 32, "intensityCurve": "ease-out" },
+    "dofBlur": { "activeLineSharpness": 1.0, "inactiveBlur": 6, "strongerBelow": true },
+    "reflection": { "offset": 20, "maxOpacity": 0.6, "flip": "vertical", "blur": 3 },
+    "squiggle": { "color": "#fffff0", "amplitude": 3, "frequency": 0.8 },
+    "activeLineStrip": { "thickness": 32, "color": "rgba(200,220,255,0.3)", "animateWidth": true },
+    "fadeOut": { "startFrame": 810, "endFrame": 829, "curve": "ease-in" }
+  },
+  "watermark": {
+    "text": "TikTok : @fendycode",
+    "position": { "x": 0.5, "y": 0.95 },
+    "color": "#6f6e78",
+    "fontSize": 14,
+    "opacity": 0.7,
+    "fadeOutStartFrame": 820
+  }
+}

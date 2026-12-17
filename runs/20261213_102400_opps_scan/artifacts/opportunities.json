@@ -1,0 +1,222 @@
+{
+  "sources": [
+    "upwork"
+  ],
+  "queries": [
+    "android qa",
+    "android app testing",
+    "mobile app test",
+    "apk testing"
+  ],
+  "scanned": 21,
+  "new": 10,
+  "duplicates": 0,
+  "errors": [],
+  "leads": [
+    {
+      "source": "upwork",
+      "title": "Android App QA Tester – First Full Test Before Launch (Google Play Testing, Subscriptions)",
+      "url": "https://www.upwork.com/jobs/Android-App-span-class-highlight-Tester-span-First-Full-span-class-highlight-Test-span-Before-Launch-Google-Play-span-class-highlight-Testing-span-Subscriptions_~022131695459065404725/",
+      "company": "Upwork client",
+      "tags": [
+        "upwork",
+        "apk testing"
+      ],
+      "description": "I need an experienced Android tester to fully test my subscription-based audio app before launch. I need someone thorough who will find anything that breaks. No design or UX feedback, just functional testing and bug finding. How you'll get the app: After hiring, you send me your Gmail. I add you as a tester, and you install it from Google Play using a private test link. Purchases are free test purchases, so no real money is charged. Test in this order (most important first): Install: does the test link and Play Store install work smoothly? Sign-up and login: email sign-up, Google sign-in, logo",
+      "budget": "Fixed price",
+      "posted": "Posted yesterday",
+      "score": 55,
+      "matched": [
+        "qa",
+        "tester",
+        "testing",
+        "android",
+        "bug"
+      ],
+      "snippet": "Fixed price · I need an experienced Android tester to fully test my subscription-based audio app before launch. I need someone thorough who will find anything that breaks. No design or UX feedback, just functional testing and bug finding. How you'll get the app: After hiring, you send me your Gmail."
+    },
+    {
+      "source": "upwork",
+      "title": "Manual QA tester: break a used-car search web app and report every bug",
+      "url": "https://www.upwork.com/jobs/Manual-span-class-highlight-tester-span-break-used-car-search-web-app-and-report-every-bug_~022131811694092154513/",
+      "company": "Upwork client",
+      "tags": [
+        "upwork",
+        "apk testing"
+      ],
+      "description": "vinpasi.ge is a used-car search site for Georgia. It pulls listings from myauto.ge, auto.ge and autopapa.ge into one catalog, compares each car's price to the market median for its model and year, flags risky listings (mileage, salvage, odd pricing), and has a chat assistant plus Telegram alerts. It's early stage and I want someone to find everything that's broken before more users show up. What I need Test the whole site like a real buyer and like someone trying to break it. Desktop and mobile (iOS Safari + Android Chrome at minimum). Areas to cover: - Search and filters: combinations, empty ",
+      "budget": "Fixed price",
+      "posted": "Posted 9 hours ago",
+      "score": 46,
+      "matched": [
+        "qa",
+        "tester",
+        "testing",
+        "android",
+        "mobile",
+        "bug"
+      ],
+      "snippet": "Fixed price · vinpasi.ge is a used-car search site for Georgia. It pulls listings from myauto.ge, auto.ge and autopapa.ge into one catalog, compares each car's price to the market median for its model and year, flags risky listings (mileage, salvage, odd pricing), and has a chat assistant plus Teleg"
+    },
+    {
+      "source": "upwork",
+      "title": "Mobile QA for fitness app with Apple Watch or Galaxy Watch and smart scale",
+      "url": "https://www.upwork.com/jobs/Mobile-span-class-highlight-span-for-fitness-app-with-Apple-Watch-Galaxy-Watch-and-smart-scale_~022131872966410509621/",
+      "company": "Upwork client",
+      "tags": [
+        "upwork",
+        "android qa"
+      ],
+      "description": "We need hands-on testers for a one-time mobile app check. Apply for one setup you already have. We plan to select up to two testers at $50 fixed per setup. No purchases required. 1. iPhone paired to Apple Watch with Apple Health. 2. Android with Google Play, Health Connect, Samsung Health and Galaxy Watch. A Withings scale and Cronometer on this same Android are a priority. Use dedicated test devices or clean test profiles with no personal history. We provide test app access after hiring. No personal medical records or identifiable health screenshots. Test an install and upgrade, permissions, ",
+      "budget": "Fixed price",
+      "posted": "Posted 2 hours ago",
+      "score": 36,
+      "matched": [
+        "qa",
+        "android",
+        "mobile"
+      ],
+      "snippet": "Fixed price · We need hands-on testers for a one-time mobile app check. Apply for one setup you already have. We plan to select up to two testers at $50 fixed per setup. No purchases required. 1. iPhone paired to Apple Watch with Apple Health. 2. Android with Google Play, Health Connect, Samsung Hea"
+    },
+    {
+      "source": "upwork",
+      "title": "Software QA Engineer – SaaS Platform (Manual & Automated Testing)",
+      "url": "https://www.upwork.com/jobs/Software-span-class-highlight-span-Engineer-SaaS-Platform-Manual-amp-Automated-Testing_~022131909514505129555/",
+      "company": "Upwork client",
+      "tags": [
+        "upwork",
+        "android qa"
+      ],
+      "description": "1 to 3 months, 30+ hrs/week Software QA Engineer – SaaS Platform (Manual & Automated Testing) Experience Level: Intermediate to Expert Project Type: Ongoing contract Initial Engagement: 30-day trial, with potential for long-term work Workload: Approximately 15–20 hours per week Location: Remote About the Project We are developing a proprietary, cloud-based Quality Management System (QMS) designed for regulated industries, initially focusing on clinical research operations. The platform includes workflow management, document control, corrective and preventive actions (CAPA), audit management, t",
+      "budget": "Hourly: $10.00 - $20.00",
+      "posted": "Posted 2 hours ago",
+      "score": 36,
+      "matched": [
+        "qa",
+        "testing",
+        "android"
+      ],
+      "snippet": "Hourly: $10.00 - $20.00 · 1 to 3 months, 30+ hrs/week Software QA Engineer – SaaS Platform (Manual & Automated Testing) Experience Level: Intermediate to Expert Project Type: Ongoing contract Initial Engagement: 30-day trial, with potential for long-term work Workload: Approximately 15–20 hours per "
+    },
+    {
+      "source": "upwork",
+      "title": "Windows + Android Application Tester",
+      "url": "https://www.upwork.com/jobs/Windows-span-class-highlight-Android-span-Application-Tester_~022131829241313697913/",
+      "company": "Upwork client",
+      "tags": [
+        "upwork",
+        "android qa"
+      ],
+      "description": "1 to 3 months, Less than 30 hrs/week I am looking for someone to test a virtual phone application app built for windows and Android. You must have access to a phone that you can use with the app. You must also be able to test CRM integrations such as Jobber. Software QA Desktop Application",
+      "budget": "Hourly: $7.00 - $20.00",
+      "posted": "Posted 8 hours ago",
+      "score": 36,
+      "matched": [
+        "qa",
+        "tester",
+        "android"
+      ],
+      "snippet": "Hourly: $7.00 - $20.00 · 1 to 3 months, Less than 30 hrs/week I am looking for someone to test a virtual phone application app built for windows and Android. You must have access to a phone that you can use with the app. You must also be able to test CRM integrations such as Jobber. Software QA Desk"
+    },
+    {
+      "source": "upwork",
+      "title": "Usability Tester Needed: Home-Service Business Software (Roofing, HVAC, Plumbing)",
+      "url": "https://www.upwork.com/jobs/Usability-Tester-Needed-Home-Service-Business-Software-Roofing-HVAC-Plumbing_~022131938335790688075/",
+      "company": "Upwork client",
+      "tags": [
+        "upwork",
+        "android qa"
+      ],
+      "description": "We are looking for an experienced usability tester to spend about two hours trying out new web software for small home-service businesses, such as roofers and plumbers, before it launches, and to give honest first-impression feedback. You will receive a link to a test version, a login and a short written guide that walks you through each part, and you will type your answers to a few questions directly into the guide as you go. Everything in the test version is made up, so nothing you do can cause harm. We are not looking for bug reports or technical testing; we want to know what makes sense, w",
+      "budget": "Fixed price",
+      "posted": "Posted 59 minutes ago",
+      "score": 33,
+      "matched": [
+        "qa",
+        "tester",
+        "testing",
+        "android",
+        "bug"
+      ],
+      "snippet": "Fixed price · We are looking for an experienced usability tester to spend about two hours trying out new web software for small home-service businesses, such as roofers and plumbers, before it launches, and to give honest first-impression feedback. You will receive a link to a test version, a login "
+    },
+    {
+      "source": "upwork",
+      "title": "Usability Tester Needed: Review a New Online Community & Share Your Feedback",
+      "url": "https://www.upwork.com/jobs/Usability-Tester-Needed-Review-New-Online-Community-Share-Your-Feedback_~022131951161414684243/",
+      "company": "Upwork client",
+      "tags": [
+        "upwork",
+        "android qa"
+      ],
+      "description": "Test a New Online Community and Share Your Feedback I’m looking for a few people to test a new online community called Follow Party. This is a simple usability and feedback assignment. What you’ll do: * Visit the online community. * Look through the welcome information and community sections. * Share whether everything is easy to understand and navigate. * Tell me what you like and what you think could be improved. * Complete a short feedback questionnaire. Time required: Approximately 30-45 minutes. Payment: $12 for completing the assignment and providing thoughtful feedback. I’m looking for ",
+      "budget": "Fixed price",
+      "posted": "Posted 8 minutes ago",
+      "score": 30,
+      "matched": [
+        "qa",
+        "tester",
+        "android"
+      ],
+      "snippet": "Fixed price · Test a New Online Community and Share Your Feedback I’m looking for a few people to test a new online community called Follow Party. This is a simple usability and feedback assignment. What you’ll do: * Visit the online community. * Look through the welcome information and community se"
+    },
+    {
+      "source": "upwork",
+      "title": "Offshore QA and implementation partner for client projects",
+      "url": "https://www.upwork.com/jobs/Offshore-span-class-highlight-span-and-implementation-partner-for-client-projects_~022131848877876689498/",
+      "company": "Upwork client",
+      "tags": [
+        "upwork",
+        "android qa"
+      ],
+      "description": "3 to 6 months, 30+ hrs/week We place scoped implementation and QA work with one offshore delivery partner. Ongoing relationship, not a single project. Per client project: - test cases written from the client's written acceptance criteria - execution with evidence captured per case - defect reports that are reproducible, with steps and expected vs actual - a release note listing what passed, what failed and what was not tested White-label: you work under our brand, a named reviewer signs each release, and the end client is not contacted by you. Volume: 1-2 projects per month, first engagement a",
+      "budget": "Hourly: $12.00 - $20.00",
+      "posted": "Posted 6 hours ago",
+      "score": 26,
+      "matched": [
+        "qa",
+        "android"
+      ],
+      "snippet": "Hourly: $12.00 - $20.00 · 3 to 6 months, 30+ hrs/week We place scoped implementation and QA work with one offshore delivery partner. Ongoing relationship, not a single project. Per client project: - test cases written from the client's written acceptance criteria - execution with evidence captured p"
+    },
+    {
+      "source": "upwork",
+      "title": "Windows Application Tester",
+      "url": "https://www.upwork.com/jobs/Windows-Application-span-class-highlight-Tester-span_~022131540986828590675/",
+      "company": "Upwork client",
+      "tags": [
+        "upwork",
+        "apk testing"
+      ],
+      "description": "1 to 3 months, Less than 30 hrs/week I am looking for someone to test a virtual phone application app built for windows. You must have access to a phone that you can use with the app. You must also be able to test CRM integrations such as Jobber. Software QA Desktop Application",
+      "budget": "Hourly: $7.00 - $20.00",
+      "posted": "Posted yesterday",
+      "score": 25,
+      "matched": [
+        "qa",
+        "tester",
+        "testing"
+      ],
+      "snippet": "Hourly: $7.00 - $20.00 · 1 to 3 months, Less than 30 hrs/week I am looking for someone to test a virtual phone application app built for windows. You must have access to a phone that you can use with the app. You must also be able to test CRM integrations such as Jobber. Software QA Desktop Applicat"
+    },
+    {
+      "source": "upwork",
+      "title": "Website tester needed",
+      "url": "https://www.upwork.com/jobs/Website-span-class-highlight-tester-span-needed_~022131787538745756408/",
+      "company": "Upwork client",
+      "tags": [
+        "upwork",
+        "apk testing"
+      ],
+      "description": "Need to test my website for learning projects as an enduser Usability Testing Web Testing +2",
+      "budget": "Fixed price",
+      "posted": "Posted yesterday",
+      "score": 21,
+      "matched": [
+        "tester",
+        "testing"
+      ],
+      "snippet": "Fixed price · Need to test my website for learning projects as an enduser Usability Testing Web Testing +2"
+    }
+  ]
+}

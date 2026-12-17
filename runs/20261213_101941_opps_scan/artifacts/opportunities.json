@@ -1,0 +1,73 @@
+{
+  "sources": [
+    "freelancer"
+  ],
+  "queries": [
+    "android qa",
+    "android app testing",
+    "mobile app test",
+    "apk testing"
+  ],
+  "scanned": 58,
+  "new": 3,
+  "duplicates": 0,
+  "errors": [],
+  "leads": [
+    {
+      "source": "freelancer",
+      "title": "Test Chess King on Android – Provide Feedback & Report Bugs",
+      "url": "https://www.freelancer.com/projects/usability-testing/Test-Chess-King-Android-Provide",
+      "company": "",
+      "tags": [
+        "freelancer",
+        "fixed"
+      ],
+      "description": "I need genuine testing feedback for Chess King on a real Android device. Please download the app from the link below and test it thoroughly: https://play.google.com/store/apps/details?id=com.greenstore.chessking Please carefully test: - Playing a full chess game - Puzzles and training - Ads, menus, settings, and player profile The main goal is to find bugs and crashes, including performance, display, usability, and navigation issues. I also welcome clear suggestions for improvements or new features based on your experience. In your proposal, include your other Android phone brand model and Android version, brief testing feedback covering what you liked, suggested improvements, and your Chess King in-game Player ID. The Player ID is required to apply.",
+      "budget": "$70 - $100",
+      "posted": "2026-12-12",
+      "score": 16,
+      "matched": [
+        "testing",
+        "android"
+      ],
+      "snippet": "$70 - $100 · I need genuine testing feedback for Chess King on a real Android device. Please download the app from the link below and test it thoroughly: https://play.google.com/store/apps/details?id=com.greenstore.chessking Please carefully test: - Playing a full chess game - Puzzles and training -"
+    },
+    {
+      "source": "freelancer",
+      "title": "Test Chess App on Android",
+      "url": "https://www.freelancer.com/projects/user-experience-research/Test-Chess-App-Android",
+      "company": "",
+      "tags": [
+        "freelancer",
+        "fixed"
+      ],
+      "description": "Please download and test Chess King on your Android phone before submitting your bid: https://play.google.com/store/apps/details?id=com.greenstore.chessking During testing, play a full game, use the puzzle or training features, check settings, ads, and other menus, and review the player profile. I need genuine feedback covering any bugs, crashes, slow performance, display issues, ease of use, and ideas for new features or improvements. Include a detailed project proposal with your phone model, Android version, brief testing feedback, what you liked, and suggestions for improvement.",
+      "budget": "$10 - $30",
+      "posted": "2026-12-11",
+      "score": 16,
+      "matched": [
+        "testing",
+        "android"
+      ],
+      "snippet": "$10 - $30 · Please download and test Chess King on your Android phone before submitting your bid: https://play.google.com/store/apps/details?id=com.greenstore.chessking During testing, play a full game, use the puzzle or training features, check settings, ads, and other menus, and review the player "
+    },
+    {
+      "source": "freelancer",
+      "title": "Translate Personal Document from English ( Testing Used)",
+      "url": "https://www.freelancer.com/projects/english-translation/Translate-Personal-Document-from-English",
+      "company": "",
+      "tags": [
+        "freelancer",
+        "fixed"
+      ],
+      "description": "I need a personal document, such as a certificate or letter, translated from English into another language. Please provide an accurate, clear translation that preserves the original meaning, tone, names, dates, and formatting as closely as possible.",
+      "budget": "$10 - $30",
+      "posted": "2026-12-12",
+      "score": 12,
+      "matched": [
+        "testing"
+      ],
+      "snippet": "$10 - $30 · I need a personal document, such as a certificate or letter, translated from English into another language. Please provide an accurate, clear translation that preserves the original meaning, tone, names, dates, and formatting as closely as possible."
+    }
+  ]
+}

@@ -1,10 +1,96 @@
-venv/
+# Python
 __pycache__/
-*.pyc
-.pytest_cache/
-runs/
-screenshots/
-artifacts/
-reports/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
 logs/
+
+# Environment
 .env
+.env.local
+.env.*.local
+
+# Database
+*.sqlite
+*.sqlite3
+*.db
+
+# Screenshots/recordings
+shots/
+screenshots/
+*.mp4
+*.webm
+*.png
+*.jpg
+*.jpeg
+
+# Sessions
+sessions/
+
+# Node modules (for remotion-demo)
+remotion-demo/node_modules/
+remotion-demo/build/
+remotion-demo/out/
+remotion-demo/package-lock.json
+
+# Remotion build outputs
+build/
+out/
+*.mp4
+
+# Test outputs
+test*.json
+test*.png
+test*.mp4
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+
+# Build artifacts
+dist/
+*.egg-info/
+
+# Editor backup files
+*.bak
+*.orig

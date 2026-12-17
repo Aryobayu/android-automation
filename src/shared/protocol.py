@@ -1,14 +1,15 @@
 """
 Shared message protocol between orchestrator and device agent.
+Uses dataclasses instead of pydantic to avoid Rust compilation issues on Android.
 """
 from __future__ import annotations
 
+import json
 import time
 import uuid
+from dataclasses import dataclass, field, asdict
 from enum import Enum
 from typing import Any, Dict, List, Optional
-
-from pydantic import BaseModel, Field
 
 
 class MessageType(str, Enum):
@@ -39,144 +40,197 @@ class MessageType(str, Enum):
     BROWSER_RESULT = "browser_result"
 
 
-class Envelope(BaseModel):
-    msg_id: str = Field(default_factory=lambda: str(uuid.uuid4())[:16])
-    msg_type: MessageType
-    timestamp: float = Field(default_factory=time.time)
-    source: str  # "orchestrator" | "agent"
-    target: str  # "orchestrator" | "agent" | "broadcast"
-    payload: Dict[str, Any] = Field(default_factory=dict)
+@dataclass
+class Envelope:
+    msg_id: str = field(default_factory=lambda: str(uuid.uuid4())[:16])
+    msg_type: MessageType = MessageType.REGISTER
+    timestamp: float = field(default_factory=time.time)
+    source: str = ""  # "orchestrator" | "agent"
+    target: str = ""  # "orchestrator" | "agent" | "broadcast"
+    payload: Dict[str, Any] = field(default_factory=dict)
     correlation_id: Optional[str] = None
 
+    def to_dict(self) -> Dict[str, Any]:
+        d = asdict(self)
+        d["msg_type"] = self.msg_type.value if isinstance(self.msg_type, MessageType) else self.msg_type
+        return d
 
-# ===== Payload Models =====
+    def to_json(self) -> str:
+        return json.dumps(self.to_dict())
 
-class CpuMetrics(BaseModel):
-    clusters: List[Dict[str, Any]]
-    total_utilization: float
-    governor: str
-    temperatures: List[int]
+    @classmethod
+    def from_dict(cls, d: Dict[str, Any]) -> "Envelope":
+        mt = d.get("msg_type")
+        if isinstance(mt, str):
+            try:
+                d = dict(d)
+                d["msg_type"] = MessageType(mt)
+            except ValueError:
+                d["msg_type"] = MessageType.REGISTER
+        return cls(**d)
 
-
-class GpuMetrics(BaseModel):
-    frequency: int
-    max_frequency: int
-    utilization: float
-    temperature: int
-    memory_used: int
-    memory_total: int
-
-
-class MemoryMetrics(BaseModel):
-    total_mb: int
-    available_mb: int
-    used_mb: int
-    zram_used_mb: int
-    zram_total_mb: int
-    pss_by_package: Dict[str, int]
+    @classmethod
+    def from_json(cls, s: str) -> "Envelope":
+        return cls.from_dict(json.loads(s))
 
 
-class FpsMetrics(BaseModel):
-    current_fps: float
-    target_fps: int
-    jank_count: int
-    severe_jank_count: int
-    frame_times_ms: List[float]
+# ===== Payload Models (simple dataclasses) =====
+
+@dataclass
+class CpuMetrics:
+    clusters: List[Dict[str, Any]] = field(default_factory=list)
+    total_utilization: float = 0.0
+    governor: str = ""
+    temperatures: List[int] = field(default_factory=list)
 
 
-class BatteryMetrics(BaseModel):
-    level: int
-    status: str  # charging, discharging, full, not_charging
-    health: str
-    temperature_c: float
-    voltage_mv: int
-    current_ma: int
-    charge_rate_ma: int
+@dataclass
+class GpuMetrics:
+    frequency: int = 0
+    max_frequency: int = 0
+    utilization: float = 0.0
+    temperature: int = 0
+    memory_used: int = 0
+    memory_total: int = 0
 
 
-class NetworkMetrics(BaseModel):
-    interfaces: Dict[str, Dict[str, int]]
-    latency_ms: Optional[float]
-    throughput_mbps: Optional[float]
+@dataclass
+class MemoryMetrics:
+    total_mb: int = 0
+    available_mb: int = 0
+    used_mb: int = 0
+    zram_used_mb: int = 0
+    zram_total_mb: int = 0
+    pss_by_package: Dict[str, int] = field(default_factory=dict)
 
 
-class ThermalMetrics(BaseModel):
-    zones: Dict[str, int]
-    throttling: bool
+@dataclass
+class FpsMetrics:
+    current_fps: float = 0.0
+    target_fps: int = 60
+    jank_count: int = 0
+    severe_jank_count: int = 0
+    frame_times_ms: List[float] = field(default_factory=list)
 
 
-class MetricsPayload(BaseModel):
-    cpu: CpuMetrics
-    gpu: GpuMetrics
-    memory: MemoryMetrics
-    fps: FpsMetrics
-    battery: BatteryMetrics
-    network: NetworkMetrics
-    thermal: ThermalMetrics
-    timestamp: float = Field(default_factory=time.time)
+@dataclass
+class BatteryMetrics:
+    level: int = 0
+    status: str = "unknown"
+    health: str = "unknown"
+    temperature_c: float = 0.0
+    voltage_mv: int = 0
+    current_ma: int = 0
+    charge_rate_ma: int = 0
 
 
-class AlertPayload(BaseModel):
-    level: str  # warning, critical
-    category: str  # thermal, battery, memory, fps, network
-    message: str
-    value: float
-    threshold: float
+@dataclass
+class NetworkMetrics:
+    interfaces: Dict[str, Dict[str, int]] = field(default_factory=dict)
+    latency_ms: Optional[float] = None
+    throughput_mbps: Optional[float] = None
 
 
-class ExecutePayload(BaseModel):
-    command: str
-    args: Dict[str, Any] = Field(default_factory=dict)
-    adapter: str = "adb"  # adb, termux, chrome
+@dataclass
+class ThermalMetrics:
+    zones: Dict[str, int] = field(default_factory=dict)
+    throttling: bool = False
 
 
-class ResultPayload(BaseModel):
-    success: bool
+@dataclass
+class MetricsPayload:
+    cpu: CpuMetrics = field(default_factory=CpuMetrics)
+    gpu: GpuMetrics = field(default_factory=GpuMetrics)
+    memory: MemoryMetrics = field(default_factory=MemoryMetrics)
+    fps: FpsMetrics = field(default_factory=FpsMetrics)
+    battery: BatteryMetrics = field(default_factory=BatteryMetrics)
+    network: NetworkMetrics = field(default_factory=NetworkMetrics)
+    thermal: ThermalMetrics = field(default_factory=ThermalMetrics)
+    timestamp: float = field(default_factory=time.time)
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "cpu": asdict(self.cpu),
+            "gpu": asdict(self.gpu),
+            "memory": asdict(self.memory),
+            "fps": asdict(self.fps),
+            "battery": asdict(self.battery),
+            "network": asdict(self.network),
+            "thermal": asdict(self.thermal),
+            "timestamp": self.timestamp,
+        }
+
+
+@dataclass
+class AlertPayload:
+    level: str = "warning"
+    category: str = "thermal"
+    message: str = ""
+    value: float = 0.0
+    threshold: float = 0.0
+
+
+@dataclass
+class ExecutePayload:
+    command: str = ""
+    args: Dict[str, Any] = field(default_factory=dict)
+    adapter: str = "adb"
+
+
+@dataclass
+class ResultPayload:
+    success: bool = False
     data: Any = None
     error: Optional[str] = None
-    execution_time_ms: float
+    execution_time_ms: float = 0.0
 
 
-class TuneRequestPayload(BaseModel):
-    strategy: str  # game_mode, thermal_throttle, battery_saver, quality_boost
+@dataclass
+class TuneRequestPayload:
+    strategy: str = ""
     target_package: Optional[str] = None
-    parameters: Dict[str, Any] = Field(default_factory=dict)
+    parameters: Dict[str, Any] = field(default_factory=dict)
     priority: int = 0
 
 
-class TuneAppliedPayload(BaseModel):
-    strategy: str
-    applied: bool
-    changes: Dict[str, Any]
-    previous_state: Dict[str, Any]
+@dataclass
+class TuneAppliedPayload:
+    strategy: str = ""
+    applied: bool = False
+    changes: Dict[str, Any] = field(default_factory=dict)
+    previous_state: Dict[str, Any] = field(default_factory=dict)
 
 
-class QueryPayload(BaseModel):
-    query: str
-    mode: str = "auto"  # auto, chrome, termux
+@dataclass
+class QueryPayload:
+    query: str = ""
+    mode: str = "auto"
     max_sources: int = 5
     depth: int = 2
     extract_schema: Optional[Dict[str, Any]] = None
 
 
-class ResearchResultPayload(BaseModel):
-    query: str
-    summary: str
-    sources: List[Dict[str, Any]]
-    extracted_data: Dict[str, Any]
-    confidence: float
-    execution_time_ms: float
+@dataclass
+class ResearchResultPayload:
+    query: str = ""
+    summary: str = ""
+    sources: List[Dict[str, Any]] = field(default_factory=list)
+    extracted_data: Dict[str, Any] = field(default_factory=dict)
+    confidence: float = 0.0
+    execution_time_ms: float = 0.0
 
 
-class BrowserCommandPayload(BaseModel):
-    action: str  # navigate, click, type, screenshot, evaluate, wait
-    target: Optional[str] = None  # selector, url, js code
-    args: Dict[str, Any] = Field(default_factory=dict)
+@dataclass
+class BrowserCommandPayload:
+    action: str = ""
+    target: Optional[str] = None
+    args: Dict[str, Any] = field(default_factory=dict)
     tab_id: Optional[str] = None
 
 
-class BrowserResultPayload(BaseModel):
-    success: bool
+@dataclass
+class BrowserResultPayload:
+    success: bool = False
     data: Any = None
     error: Optional[str] = None
     tab_id: Optional[str] = None
@@ -214,7 +268,7 @@ def create_metrics(source: str, target: str, metrics: MetricsPayload) -> Envelop
         MessageType.METRICS,
         source,
         target,
-        metrics.dict()
+        metrics.to_dict()
     )
 
 

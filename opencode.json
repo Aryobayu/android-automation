@@ -1,0 +1,47 @@
+{
+  "mcp": {
+    "servers": {
+      "obsidian": {
+        "command": "npx",
+        "args": ["@obsidian-mcp/server"],
+        "env": {
+          "OBSIDIAN_API_KEY": "456699e90b35908b916f3d4d0596fd91ca505df422d390df4b28e7205b3b9f0c",
+          "OBSIDIAN_HOST": "localhost",
+          "OBSIDIAN_PORT": "27123"
+        }
+      },
+      "filesystem": {
+        "command": "npx",
+        "args": ["@modelcontextprotocol/server-filesystem", "/home/itachi/android-automation"]
+      },
+      "github": {
+        "command": "npx",
+        "args": ["@github/mcp-server"],
+        "env": {
+          "GITHUB_TOKEN": "${GITHUB_TOKEN}"
+        }
+      }
+    }
+  },
+  "agents": {
+    "mobile-qa-engineer": {
+      "model": "anthropic/claude-3-5-sonnet",
+      "system_prompt": "You are a Mobile QA Automation Engineer specializing in agentic AI testing on real Android devices."
+    },
+    "agentic-ai-engineer": {
+      "model": "anthropic/claude-3-5-sonnet",
+      "system_prompt": "You are an Agentic AI Engineer specializing in LangGraph, LangChain, and autonomous AI agents."
+    }
+  },
+  "hooks": {
+    "pre_task": "python scripts/auto-log.py task_start",
+    "post_task": "python scripts/auto-log.py task_complete",
+    "on_decision": "python scripts/auto-log.py decision",
+    "daily_summary": "python scripts/auto-log.py daily_summary"
+  },
+  "vault": {
+    "path": "/home/itachi/android-automation-vault",
+    "auto_sync": true,
+    "sync_interval": 300
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "skill": "opps.scan",
+  "args": {
+    "sources": [
+      "freelancer"
+    ],
+    "dry_run": true
+  },
+  "started_at": "2026-12-13T10:19:13",
+  "elapsed_seconds": 3.2,
+  "counts": {
+    "PASS": 1,
+    "FAIL": 0,
+    "INFO": 1,
+    "SKIP": 0
+  },
+  "meta": {
+    "device": {
+      "model": "220333QAG",
+      "serial": "d935d457",
+      "android": "13",
+      "ip": "192.168.1.3",
+      "battery": 68
+    }
+  },
+  "steps": [
+    {
+      "name": "Scan peluang",
+      "status": "PASS",
+      "detail": "58 lowongan · 11 lead baru · 0 duplikat",
+      "evidence": [],
+      "duration_ms": 0
+    },
+    {
+      "name": "Ekspor hasil",
+      "status": "INFO",
+      "detail": "/home/itachi/android-automation/runs/20261213_101913_opps_scan/artifacts/opportunities.md",
+      "evidence": [
+        "/home/itachi/android-automation/runs/20261213_101913_opps_scan/artifacts/opportunities.md"
+      ],
+      "duration_ms": 0
+    }
+  ]
+}

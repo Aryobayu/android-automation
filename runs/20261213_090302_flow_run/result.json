@@ -1,0 +1,92 @@
+{
+  "skill": "flow.run",
+  "args": {
+    "file": "settings_battery.yaml"
+  },
+  "started_at": "2026-12-13T09:03:02",
+  "elapsed_seconds": 6.4,
+  "counts": {
+    "PASS": 9,
+    "FAIL": 0,
+    "INFO": 0,
+    "SKIP": 0
+  },
+  "meta": {
+    "device": {
+      "model": "220333QAG",
+      "serial": "d935d457",
+      "android": "13",
+      "ip": "192.168.1.3",
+      "battery": 73
+    }
+  },
+  "steps": [
+    {
+      "name": "Buka Setelan",
+      "status": "PASS",
+      "detail": "com.android.settings terbuka",
+      "evidence": [],
+      "duration_ms": 879
+    },
+    {
+      "name": "Tunggu halaman Setelan",
+      "status": "PASS",
+      "detail": "teks 'Setelan' muncul",
+      "evidence": [],
+      "duration_ms": 95
+    },
+    {
+      "name": "flow_settings_home",
+      "status": "PASS",
+      "detail": "screenshot flow_settings_home",
+      "evidence": [
+        "screenshots/flow_settings_home.png"
+      ],
+      "duration_ms": 303
+    },
+    {
+      "name": "Tap Baterai",
+      "status": "PASS",
+      "detail": "tap text='Baterai'",
+      "evidence": [],
+      "duration_ms": 1012
+    },
+    {
+      "name": "5. wait",
+      "status": "PASS",
+      "detail": "tunggu 1.0s",
+      "evidence": [],
+      "duration_ms": 1000
+    },
+    {
+      "name": "Verifikasi halaman baterai",
+      "status": "PASS",
+      "detail": "teks 'Baterai' terverifikasi",
+      "evidence": [],
+      "duration_ms": 388
+    },
+    {
+      "name": "flow_battery",
+      "status": "PASS",
+      "detail": "screenshot flow_battery",
+      "evidence": [
+        "screenshots/flow_battery.png"
+      ],
+      "duration_ms": 396
+    },
+    {
+      "name": "8. press",
+      "status": "PASS",
+      "detail": "press back",
+      "evidence": [],
+      "duration_ms": 528
+    },
+    {
+      "name": "Kembali ke home",
+      "status": "PASS",
+      "detail": "home",
+      "evidence": [],
+      "duration_ms": 894
+    }
+  ]
+}

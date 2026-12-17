@@ -9,6 +9,11 @@ from typing import Callable, Iterable
 
 import uiautomator2 as u2
 
+
+class DeviceError(RuntimeError):
+    """Device tidak bisa dihubungi atau perintah ditolak."""
+
+
 BOUNDS_RE = re.compile(r"\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]")
 
 
@@ -176,3 +181,30 @@ class Perception:
             "clickable_count": sum(1 for e in elements if e.clickable),
             "texts": self.visible_texts(30),
         }
+
+    # Hybrid perception integration
+    def get_hybrid_perception(self):
+        """Get hybrid perception engine for advanced UI analysis."""
+        from modules.perception_hybrid import HybridPerception
+        return HybridPerception(self.d, {})
+
+
+# Backward compatibility
+def _bounds(value: str | None) -> tuple[int, int, int, int]:
+    match = re.search(r"\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]", value or "")
+    if not match:
+        return (0, 0, 0, 0)
+    return tuple(int(x) for x in match.groups())
+
+
+def _flag(node: ET.Element, name: str) -> bool:
+    return node.get(name) == "true"
+
+
+BATTERY_STATUS = {
+    1: "unknown",
+    2: "charging",
+    3: "discharging",
+    4: "not_charging",
+    5: "full",
+}

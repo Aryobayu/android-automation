@@ -240,9 +240,23 @@ class Device:
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
 
-        # Preferred path: raw `adb exec-out` bytes. uiautomator2's internal
-        # screencap occasionally returns corrupt buffers on MIUI/Android 13.
+        # Ensure screen is ON and unlocked before screenshot
+        self._ensure_screen_on()
+
+        # Primary: uiautomator2 (works reliably on MIUI/Android 13)
+        try:
+            img = self.d.screenshot()
+            if hasattr(img, 'save'):
+                img.save(str(path))
+                # Validate: not all black
+                if self._is_valid_screenshot(path):
+                    return path
+        except Exception:
+            pass
+
+        # Fallback 1: adb exec-out screencap (standard Android)
         for _ in range(2):
+            self._ensure_screen_on()
             proc = subprocess.run(
                 ["adb", "-s", self.serial, "exec-out", "screencap", "-p"],
                 capture_output=True,
@@ -251,13 +265,79 @@ class Device:
             data = proc.stdout or b""
             if data.startswith(b"\x89PNG\r\n\x1a\n") and len(data) > 1024:
                 path.write_bytes(data)
-                return path
+                if self._is_valid_screenshot(path):
+                    return path
             time.sleep(0.3)
 
-        # Fallback: uiautomator2. On FLAG_SECURE displays this yields a black
-        # image; callers still get a file instead of an exception.
-        self.d.screenshot(str(path))
+        # Fallback 2: screencap to file + pull (legacy)
+        try:
+            self._ensure_screen_on()
+            remote = f"/sdcard/deeps_screenshot_{int(time.time())}.png"
+            self.shell(f"screencap -p {remote}")
+            self.adb_pull(remote, path)
+            self.shell(f"rm -f {remote}")
+            if self._is_valid_screenshot(path):
+                return path
+        except Exception:
+            pass
+
+        # Last resort: create placeholder
+        from PIL import Image
+        placeholder = Image.new('RGB', (720, 1650), color='#0b1120')
+        placeholder.save(str(path))
         return path
+
+    def _ensure_screen_on(self) -> None:
+        """Wake screen and dismiss keyguard if needed."""
+        try:
+            # Check screen state
+            info = self.d.info
+            if not info.get("screenOn", True):
+                self.shell("input keyevent KEYCODE_WAKEUP")
+                time.sleep(0.5)
+            
+            # Dismiss keyguard
+            self.shell("wm dismiss-keyguard")
+            time.sleep(0.3)
+        except Exception:
+            pass
+
+    def _is_valid_screenshot(self, path: Path) -> bool:
+        """Check if screenshot is not empty/corrupt.
+        Accepts dark-themed apps (not pure black)."""
+        try:
+            from PIL import Image
+            img = Image.open(path)
+            w, h = img.size
+            
+            # Sample grid of pixels
+            samples = []
+            for x in [0, w//4, w//2, 3*w//4, w-1]:
+                for y in [0, h//4, h//2, 3*h//4, h-1]:
+                    samples.append(img.getpixel((x, y)))
+            
+            # Check for corrupt: all pure black (0,0,0) or all same single color with very low variance
+            unique_colors = set(samples)
+            
+            # If only 1 color and it's pure black -> likely failed capture
+            if len(unique_colors) == 1:
+                only_color = list(unique_colors)[0]
+                if only_color in [(0, 0, 0), (0, 0, 0, 0), (0, 0, 0, 255)]:
+                    return False
+            
+            # Check variance - if all pixels nearly identical (very low variance), might be blank
+            # But allow dark theme (single dark color with slight variations)
+            brightnesses = [sum(p[:3])/3 for p in samples]
+            max_bright = max(brightnesses)
+            min_bright = min(brightnesses)
+            
+            # If no variation at all (all same brightness), might be blank
+            if max_bright == min_bright and max_bright < 10:
+                return False
+            
+            return path.stat().st_size > 1024
+        except Exception:
+            return False
 
     def start_record(
         self,

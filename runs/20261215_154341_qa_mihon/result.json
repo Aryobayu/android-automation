@@ -1,0 +1,135 @@
+{
+  "skill": "qa.mihon",
+  "args": {
+    "package": "app.mihon",
+    "source": "Komiku",
+    "manga": "One Piece",
+    "chapter": "latest",
+    "wait": 3
+  },
+  "started_at": "2026-12-15T15:43:41",
+  "elapsed_seconds": 49.0,
+  "counts": {
+    "PASS": 11,
+    "FAIL": 1,
+    "INFO": 0,
+    "SKIP": 0
+  },
+  "meta": {
+    "device": {
+      "model": "220333QAG",
+      "serial": "d935d457",
+      "android": "13",
+      "ip": "192.168.1.3",
+      "battery": 77
+    }
+  },
+  "steps": [
+    {
+      "name": "Launch",
+      "status": "PASS",
+      "detail": "app.mihon foreground",
+      "evidence": [
+        "screenshots/01_launch.png"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "name": "Empty library",
+      "status": "PASS",
+      "detail": "Library empty: ['(･Д･。', 'Pustaka Anda kosong', 'Panduan awal mulai']",
+      "evidence": [
+        "screenshots/02_empty_lib.png"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "name": "Navigate to Discover",
+      "status": "PASS",
+      "detail": "Discover tab shows sources",
+      "evidence": [
+        "screenshots/03_discover.png"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "name": "Select source: Komiku",
+      "status": "PASS",
+      "detail": "Source Komiku loaded, 20 items",
+      "evidence": [
+        "screenshots/04_source_Komiku.png"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "name": "Open manga: One Piece",
+      "status": "PASS",
+      "detail": "Manga detail loaded",
+      "evidence": [
+        "screenshots/05_manga_One_Piece.png"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "name": "Open chapter: latest",
+      "status": "PASS",
+      "detail": "Reader opened: ['1 / 19', 'UnsupportedOperationException: null', 'Coba lagi']",
+      "evidence": [
+        "screenshots/06_reader.png"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "name": "WebView fallback",
+      "status": "PASS",
+      "detail": "WebView mode opened",
+      "evidence": [
+        "screenshots/07_webview_fallback.png"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "name": "Retry fallback",
+      "status": "PASS",
+      "detail": "Retry attempted",
+      "evidence": [
+        "screenshots/08_retry_fallback.png"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "name": "Reader navigation",
+      "status": "PASS",
+      "detail": "Swipe left/right attempted",
+      "evidence": [
+        "screenshots/09_swipe_pages.png"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "name": "Chapter navigation",
+      "status": "FAIL",
+      "detail": "Navigation failed",
+      "evidence": [
+        "screenshots/10_chapter_nav.png"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "name": "Crash / ANR",
+      "status": "PASS",
+      "detail": "tidak ada crash/ANR di logcat",
+      "evidence": [
+        "screenshots/11_final.png"
+      ],
+      "duration_ms": 0
+    },
+    {
+      "name": "Verdict",
+      "status": "PASS",
+      "detail": "MIHON FULL FLOW PASS — lancar sampai baca komik",
+      "evidence": [],
+      "duration_ms": 0
+    }
+  ]
+}

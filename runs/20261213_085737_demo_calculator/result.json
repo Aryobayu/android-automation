@@ -1,0 +1,32 @@
+{
+  "skill": "demo.calculator",
+  "args": {},
+  "started_at": "2026-12-13T08:57:37",
+  "elapsed_seconds": 8.8,
+  "counts": {
+    "PASS": 1,
+    "FAIL": 0,
+    "INFO": 0,
+    "SKIP": 0
+  },
+  "meta": {
+    "device": {
+      "model": "220333QAG",
+      "serial": "d935d457",
+      "android": "13",
+      "ip": "192.168.1.3",
+      "battery": 73
+    }
+  },
+  "steps": [
+    {
+      "name": "Hasil 7 x 8 = 56",
+      "status": "PASS",
+      "detail": "nilai terbaca: '= 56'",
+      "evidence": [
+        "screenshots/calculator_result.png"
+      ],
+      "duration_ms": 0
+    }
+  ]
+}

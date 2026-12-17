@@ -1,0 +1,9 @@
+import { Config } from "@remotion/cli/config";
+
+Config.setVideoImageFormat("png");
+Config.setPixelFormat("yuv420p");
+Config.setCodec("h264");
+Config.setCrf(18);
+Config.setOverwriteOutput(true);
+Config.setLogLevel("info");
+Config.setConcurrency(4);
